@@ -1,0 +1,21 @@
+{
+  "conditions": "fresh working copy with only pinned raw snapshots and code; same Python environment; no prior derived artifacts",
+  "matching_sha256": {
+    "data/audit/data_smoke.json": "27968ec07bf197c2c02c003e0c4246cc448036763df7235764a0fa01961023fb",
+    "data/processed/latest.json": "f1021689b0fcf32bf43b99937ad874c173ef32db6c09038f5841393b5dd88535",
+    "data/splits/split_manifest.csv": "00a0339d4295332f0252cca32ceeabcb1ea02c34f5fd2f62bf93184d6378daed",
+    "data/splits/split_meta.json": "8c8d61d43bb47dba258d0a86399209f93e147d7fbe2a5a2f1367a584148423e7",
+    "outputs/eda/train/silver_gold_overlap.csv": "fc52a9d11d34486a14171168b0ef14d14b2ae9ede168db8010ca376fd946144b",
+    "outputs/eda/train/silver_sample.json": "aca7c688454577735ce889f32567012d1a07136d01f40e65fabbe9cce3f87c8c",
+    "outputs/eda/train/summary.json": "8f1407db63d3cc50611eedb27afddc95b5a6c5db6d6ed611c8bd89884a04a34b",
+    "outputs/eda/train/truncation.csv": "551c86fe35223c0928e567900cb17aba81074bfcb203c90d58e7d054e63b1a8b",
+    "test/gold.jsonl": "da8fd6a1eebb95c451b9cf08ad9735a1b3e735b4011cde4ef85b377c2945adfd",
+    "test/inputs.jsonl": "d91bcbebe360c5e4471c08b4c28d4d9f179a2000b8cfb8ee35c733c8ffc9be01",
+    "train/gold.jsonl": "d2e0283d65444793164ce155a16a1fd26ed0d672beda0d3734ca872d88df2b7d",
+    "train/inputs.jsonl": "def0b1e3575c344a051dd88595c9b289d4e6942a1d06c867a63ecc65cac02f97",
+    "val/gold.jsonl": "cc8fa6e16f7e43c6858eec3a872b0e9e3cb313d5e7cb315c18a1f7012aee5fc8",
+    "val/inputs.jsonl": "508cf43ce3ca720bad7d94664105722c68b82cef40eefc7fa7a7432113935613"
+  },
+  "release_id": "3905b4e1f0fbdf63e175",
+  "result": "pass"
+}

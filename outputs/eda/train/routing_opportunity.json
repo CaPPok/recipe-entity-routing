@@ -1,0 +1,14 @@
+{
+  "all_type_queries": 16340,
+  "avoidable_fraction": 0.7103427172582619,
+  "avoidable_fraction_top1_fallback": 0.7096083231334149,
+  "definition": "Perfect-information query counts; no learned recall or wall-clock timing.",
+  "fraction_below_all_types": 1.0,
+  "gold_queries_top1_fallback": 4745,
+  "gold_type_queries": 4733,
+  "mean_types": 2.8965728274173808,
+  "median_types": 3.0,
+  "p95_types": 5.0,
+  "sentences": 1634,
+  "zero_type_sentences": 12
+}

@@ -96,22 +96,20 @@ recipe-entity-routing/
 └── README.md
 ```
 
-The directory skeleton contains `.gitkeep` files to retain empty directories in Git. Source modules, scripts, notebooks, configurations, trained weights, and result files are added as the experiments are implemented.
+The repository includes the data pipeline and EDA. The remaining directories provide locations for model training, evaluation and the manuscript.
 
 ## 4. Research workflow and responsibilities
 
-| CO3133 stage | Member A — Data and baselines | Member B — Method and experiments |
+| Course step | Member A | Member B |
 | --- | --- | --- |
-| Step 1: Dataset and research problem | Dataset provenance, EDA, duplicate audit | Related work, hypotheses, experiment plan |
-| Step 2: Preprocessing and training | Recipe-level split, offsets/BIO alignment, base NER | Router labels, learnable routing head and loss |
-| Step 3: Metrics | Entity-level evaluator, error inspection | End-to-end latency and GPU memory benchmarking |
-| Step 4: Experiments | Single-pass / full-KA baselines, hard cases | Routing controls, ablations, quality–cost analysis |
-| Step 5: Reproducibility | Data commands, environment and dataset README checks | Training/inference commands, checkpoints and run records |
-| Step 6: LNCS report | Dataset and Experimental Setup | Related Work, Proposed Method, Results and Analysis |
+| Step 1: Problem and data | Source audit, annotation schema, duplicates and EDA | Literature, research design and experiment plan |
+| Step 2: Preprocessing and training | Recipe splits, character offsets, token targets and batches | Training design, E1/E2, learned routing and controls |
+| Step 3: Metrics | Supply hand-checked span fixtures and difficult-case definitions | Exact entity evaluator and latency/memory benchmark |
+| Step 4: Experiments | Data freeze and provenance verification | E1–E7 experiments, ablations, validation selection, final test and prediction error analysis |
+| Step 5: Reproducibility | Data commands, requirements, EDA notebooks and data access | Training, evaluation, inference, run records and checkpoints |
+| Step 6: LNCS report | Dataset, EDA and preprocessing | Related work, method, experimental settings and results |
 
-Both members review dataset splits, verify experimental claims, reproduce selected runs and proofread the final submission.
-
-The detailed task IDs, dependencies, required outputs and acceptance criteria are documented in the companion implementation plan.
+Both members review the protocol, release hashes, test lock and manuscript. See [the data handoff](docs/protocol/data_handoff.md) and [data contract](docs/protocol/data_contract.md).
 
 ## 5. Data exploration and preprocessing
 
@@ -141,40 +139,45 @@ A reduced encoder-call count is not a substitute for measured end-to-end latency
 
 ## 7. Running the project
 
-The `scripts/` directory is the entry-point layer; reusable computation is implemented in `src/`. The command interface is:
+Member A's pipeline runs from the repository root on Python 3.11 or 3.12. Install a compatible PyTorch/CUDA build first on the training host. The current data release was checked with Python 3.12 and CPU PyTorch 2.2.2.
 
 ```bash
-# Setup once requirements have been added
 python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 
-# Dataset and EDA
-python -m scripts.audit_dataset --config configs/data.yaml
-python -m scripts.run_eda --config configs/data.yaml
-python -m scripts.prepare_data --config configs/data.yaml
+python -m scripts.audit_dataset --config configs/data.yaml --download
+python -m scripts.audit_erfg --download
+python -m scripts.prepare_data --config configs/data.yaml --stage split
+python -m scripts.run_eda --config configs/data.yaml --split train --download-silver
+python -m scripts.prepare_data --config configs/data.yaml --stage encode
+python -m scripts.validate_data --config configs/data.yaml --smoke-size 64
+python -m pytest -q tests/data
+```
 
-# Training
+`audit_dataset --download` retrieves the byte-pinned gold JSONL and tokenizer. `audit_erfg --download` retrieves and audits the two pinned ERFG archives for local descriptive analysis. `run_eda --download-silver` verifies a 24 MiB HTTP range and samples 10,000 rows for recipe-level Silver diagnostics. With cached inputs, omit the download flags. See the [dataset inventory](data/audit/dataset_inventory.md) for source terms, snapshot paths and manual staging.
+
+With verified inputs and a completed audit, `python -m scripts.prepare_data --config configs/data.yaml` runs split, train EDA and encode. `python -m scripts.run_eda --split val` generates separate diagnostic tables. The main analysis uses train only. Raw text, intermediate text and encoded shards are stored in ignored directories. For the three model-facing views, load the manifest named in `data/processed/latest.json`.
+
+Planned model commands for Member B
+
+```bash
 python -m scripts.train --config configs/joint.yaml --seed 42
 python -m scripts.train --config configs/full_ka.yaml --seed 42
 python -m scripts.train --config configs/router.yaml --seed 42
-
-# Evaluation, benchmarks and inference
 python -m scripts.evaluate --config configs/router.yaml --split val
 python -m scripts.benchmark --run outputs/experiments/proposed/RUN_ID --batch-size 1
 python -m scripts.predict --config configs/router.yaml --text "Cook the onions for 5 minutes."
 ```
 
-These commands define the required CLI entry points; add the corresponding Python modules and configuration files before executing them. PyTorch must be installed with a build compatible with the local NVIDIA RTX 5050 GPU and driver. The exact Python/PyTorch/CUDA versions are recorded alongside experiments.
-
 ## 8. Notebook demonstration order
 
-Notebooks are supplementary visual and explanatory material; reproducible experiment logic remains in `src/` and `scripts/`. The notebook sequence is:
+The three data notebooks contain executed figures and tables and call the same scripts as the terminal workflow. Use the `.venv` kernel and set `REBUILD = True` in each notebook to rerun its stage. Use `DOWNLOAD = True` where shown if a snapshot is missing.
 
-1. `notebooks/eda/01_dataset_overview.ipynb`: inventory, label distribution, text lengths and duplicate audit.
-2. `notebooks/eda/02_router_feasibility.ipynb`: types-per-sentence and co-occurrence analysis, class rarity and annotation examples.
-3. `notebooks/demos/03_preprocessing_walkthrough.ipynb`: split manifests, offsets and BIO/token alignment.
+1. [Dataset and split audit](notebooks/eda/01_dataset_overview.ipynb) — sources, ERFG schema, annotation integrity, duplicates and recipe-level splits.
+2. [Train EDA and routing](notebooks/eda/02_router_feasibility.ipynb) — length/truncation, label imbalance, co-occurrence, routing headroom and Silver diagnostics.
+3. [Preprocessing walkthrough](notebooks/demos/03_preprocessing_walkthrough.ipynb) — sentence offsets, Joint/KA BIO, router targets, masked exceptions and real batches.
 4. `notebooks/demos/04_models_and_predictions.ipynb`: baseline, full-KA and routed extraction on identical examples.
 5. `notebooks/demos/05_results_and_errors.ipynb`: quality–latency comparisons, ablation tables and representative failure cases.
 

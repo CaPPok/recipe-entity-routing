@@ -1,0 +1,16 @@
+schema_version: "1.0"
+gold:
+  repo: nuhuibrahim/recifinegold
+  revision: bdd8a4fec7492d60e01634d99b0204dc6bd8baea
+  file: recifinegold.jsonl
+  sha256: 2e5f07b21cabd54a828f67bc7e61c60bf06d8fc7944b5e5cdc0e92435bc9405d
+tokenizer:
+  repo: google-bert/bert-base-uncased
+  revision: 86b5e0934494bd15c9632b12f734a8a67f723594
+  file: tokenizer.json
+  sha256: ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98
+split_seed: 42
+max_length: 128
+window_overlap: 24
+near_review: 0.70
+near_strong: 0.85

@@ -1,0 +1,61 @@
+{
+  "annotation_unit": "surface items per recipe; no exact character offsets or mention multiplicity guarantee",
+  "eligible_for_training": false,
+  "gold_train_annotations_per_recipe": {
+    "max": 53,
+    "mean": 21.93,
+    "p50": 22.0,
+    "p90": 26.0,
+    "p95": 28.0,
+    "p99": 33.1099999999999
+  },
+  "gold_train_recipe_words": {
+    "max": 129,
+    "mean": 48.18333333333333,
+    "p50": 48.0,
+    "p90": 57.0,
+    "p95": 59.05000000000001,
+    "p99": 72.28999999999974
+  },
+  "items_not_found_by_normalized_substring": 0,
+  "machine_label_items": 221524,
+  "malformed_prefix_rows": 0,
+  "malformed_sample_rows": {},
+  "minimum_near_jaccard": 0.7,
+  "overlap_pairs": {
+    "test": 13,
+    "train": 36,
+    "val": 11
+  },
+  "prefix_complete_rows": 27186,
+  "range_bytes": 25165824,
+  "revision": "9e645a9e8fb433c2687970f3b5acd23379d2e2f1",
+  "sample_limit": "seeded sample from contiguous byte prefix; source order may bias the sample",
+  "seed": 42,
+  "selected_rows": 10000,
+  "sha256": "0a6b708cfd7c9f70e8d92e9807f62415a7494bfbc519b629c7674fa6ebae73f4",
+  "silver_items_per_row": {
+    "max": 86,
+    "mean": 22.1524,
+    "p50": 21.0,
+    "p90": 36.0,
+    "p95": 42.0,
+    "p99": 55.0
+  },
+  "silver_recipe_words": {
+    "max": 202,
+    "mean": 42.2954,
+    "p50": 39.0,
+    "p90": 73.0,
+    "p95": 85.0,
+    "p99": 117.01000000000022
+  },
+  "source_mix": {
+    "Gathered": 10000
+  },
+  "status": "descriptive_only",
+  "unique_links": 10000,
+  "unique_sample_rows_with_candidates": 60,
+  "url": "https://huggingface.co/datasets/nuhuibrahim/recifine/resolve/9e645a9e8fb433c2687970f3b5acd23379d2e2f1/ReciFine.csv",
+  "valid_sample_rows": 10000
+}

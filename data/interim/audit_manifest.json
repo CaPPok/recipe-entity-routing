@@ -1,0 +1,20 @@
+{
+  "audit_code_sha256": "6f0c722c5f23df0cf05e9f9cd419afd9a280e33b7574f0088ba81e0da09d85be",
+  "config_sha256": "a0d3c0b81eef82111bd53813ef1e02769bc4597856e8a8f02617e4497fe8eabf",
+  "counts": {
+    "collapsed": 0,
+    "groups": 500,
+    "input_rows": 500,
+    "quarantined": 0,
+    "recipes": 500,
+    "sentences": 2737,
+    "source_spans": 10962,
+    "spans": 10962,
+    "valid_rows": 500
+  },
+  "duplicate_reviews_sha256": "d00a3f82787920c584675ce68e6eba745d350eb7b0def404953f65b8ce4eebac",
+  "label_map_sha256": "442e0b6126f939169757dd58064e6277a3dcedf8a26d788bb458e40ccf581e87",
+  "pending_pairs": 0,
+  "raw_sha256": "2e5f07b21cabd54a828f67bc7e61c60bf06d8fc7944b5e5cdc0e92435bc9405d",
+  "recipes_sha256": "84f2d54c2b04f2ababa7ff4012e7ccac32e4f482744260c81e5508eb99ab8ef2"
+}

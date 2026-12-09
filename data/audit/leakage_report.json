@@ -1,0 +1,35 @@
+{
+  "conflicts": {
+    "group_id": [],
+    "normalized_hash": [],
+    "recipe_id": []
+  },
+  "coverage_complete": true,
+  "external_training_recipes": 0,
+  "pairwise_overlap": {
+    "train/test": {
+      "group_id": 0,
+      "normalized_hash": 0,
+      "recipe_id": 0
+    },
+    "train/val": {
+      "group_id": 0,
+      "normalized_hash": 0,
+      "recipe_id": 0
+    },
+    "val/test": {
+      "group_id": 0,
+      "normalized_hash": 0,
+      "recipe_id": 0
+    }
+  },
+  "passed": true,
+  "recipe_counts": {
+    "test": 100,
+    "train": 300,
+    "val": 100
+  },
+  "rows": 500,
+  "unique_ids": 500,
+  "unresolved_candidates": 0
+}

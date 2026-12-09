@@ -1,0 +1,41 @@
+{
+  "result": "pass",
+  "notebooks": {
+    "notebooks/eda/01_dataset_overview.ipynb": {
+      "rebuild": {
+        "executed_code_cells": 5,
+        "tables": 7,
+        "plots": 0
+      },
+      "cached": {
+        "executed_code_cells": 5,
+        "tables": 7,
+        "plots": 0
+      }
+    },
+    "notebooks/eda/02_router_feasibility.ipynb": {
+      "rebuild": {
+        "executed_code_cells": 6,
+        "tables": 6,
+        "plots": 5
+      },
+      "cached": {
+        "executed_code_cells": 6,
+        "tables": 6,
+        "plots": 5
+      }
+    },
+    "notebooks/demos/03_preprocessing_walkthrough.ipynb": {
+      "rebuild": {
+        "executed_code_cells": 5,
+        "tables": 7,
+        "plots": 0
+      },
+      "cached": {
+        "executed_code_cells": 5,
+        "tables": 7,
+        "plots": 0
+      }
+    }
+  }
+}

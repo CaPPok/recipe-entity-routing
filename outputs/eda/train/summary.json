@@ -1,0 +1,50 @@
+{
+  "audit_corpus_counts": {
+    "collapsed": 0,
+    "groups": 500,
+    "input_rows": 500,
+    "quarantined": 0,
+    "recipes": 500,
+    "sentences": 2737,
+    "source_spans": 10962,
+    "spans": 10962,
+    "valid_rows": 500
+  },
+  "config_sha256": "a0d3c0b81eef82111bd53813ef1e02769bc4597856e8a8f02617e4497fe8eabf",
+  "rare_types": [
+    "ACTION_BY_TOOL",
+    "ACTION_BY_CHEF_DISCONTINUOUS",
+    "ACTION_BY_FOOD"
+  ],
+  "recipes": 300,
+  "routing": {
+    "all_type_queries": 16340,
+    "avoidable_fraction": 0.7103427172582619,
+    "avoidable_fraction_top1_fallback": 0.7096083231334149,
+    "definition": "Perfect-information query counts; no learned recall or wall-clock timing.",
+    "fraction_below_all_types": 1.0,
+    "gold_queries_top1_fallback": 4745,
+    "gold_type_queries": 4733,
+    "mean_types": 2.8965728274173808,
+    "median_types": 3.0,
+    "p95_types": 5.0,
+    "sentences": 1634,
+    "zero_type_sentences": 12
+  },
+  "sentence_subwords": {
+    "max": 37,
+    "mean": 9.788861689106486,
+    "p50": 9.0,
+    "p90": 17.0,
+    "p95": 20.0,
+    "p99": 25.670000000000073
+  },
+  "sentences": 1634,
+  "source_physical_lines": 1469,
+  "spans": 6579,
+  "split": "train",
+  "split_sha256": "00a0339d4295332f0252cca32ceeabcb1ea02c34f5fd2f62bf93184d6378daed",
+  "text_capacity": 113,
+  "train_sha256": "d2e0283d65444793164ce155a16a1fd26ed0d672beda0d3734ca872d88df2b7d",
+  "type_sha256": "27170b4efdb14f9e0b5003576a2b5de515da0a75847eea85be52673abd7bf66e"
+}

@@ -1,0 +1,201 @@
+{
+  "base_git_commit": "9afc2449049cb985aeb62c1f3291d5d9ab013de4",
+  "cls": 101,
+  "code_sha256": "b6b5644409bc1b2eb33295f62a5d14427a3e272c481f63a6135ebe56a9a7ff99",
+  "config_sha256": "a0d3c0b81eef82111bd53813ef1e02769bc4597856e8a8f02617e4497fe8eabf",
+  "counts": {
+    "test": {
+      "ka_pairs": 5540,
+      "recipes": 100,
+      "router_examples": 554,
+      "sentences": 554,
+      "windows": 554
+    },
+    "train": {
+      "entities": 6579,
+      "ka_pairs": 16340,
+      "recipes": 300,
+      "router_examples": 1634,
+      "sentences": 1634,
+      "windows": 1634
+    },
+    "val": {
+      "entities": 2182,
+      "ka_pairs": 5490,
+      "recipes": 100,
+      "router_examples": 549,
+      "sentences": 549,
+      "windows": 549
+    }
+  },
+  "max_length": 128,
+  "pad": 0,
+  "projection_exceptions": 50,
+  "prompt_sha256": "b488a7598cb4cafe3d62d80221ac00f74efcc04d017e1587178f6cfad9f66431",
+  "prompts": [
+    [
+      21006,
+      12760,
+      1998,
+      7783,
+      2833,
+      3688,
+      1012
+    ],
+    [
+      8434,
+      21183,
+      6132,
+      12146,
+      1010,
+      3941,
+      1998,
+      16143,
+      1012
+    ],
+    [
+      2129,
+      2146,
+      1037,
+      8434,
+      3357,
+      2030,
+      2832,
+      16180,
+      1012
+    ],
+    [
+      8310,
+      1997,
+      12760,
+      2030,
+      2833,
+      2108,
+      2109,
+      1012
+    ],
+    [
+      15063,
+      4506,
+      2864,
+      2011,
+      1996,
+      5660,
+      1012
+    ],
+    [
+      1996,
+      10329,
+      26610,
+      13633,
+      1997,
+      1037,
+      5660,
+      1005,
+      1055,
+      7328,
+      2895,
+      1012
+    ],
+    [
+      6194,
+      2030,
+      4506,
+      2073,
+      1996,
+      2833,
+      2003,
+      1996,
+      4005,
+      1012
+    ],
+    [
+      6194,
+      2030,
+      4506,
+      2073,
+      1037,
+      8434,
+      6994,
+      2003,
+      1996,
+      4005,
+      1012
+    ],
+    [
+      3558,
+      5144,
+      1998,
+      3785,
+      1997,
+      2833,
+      1012
+    ],
+    [
+      5144,
+      1010,
+      19822,
+      2030,
+      3785,
+      1997,
+      8434,
+      3941,
+      1012
+    ]
+  ],
+  "python_version": "3.12.14",
+  "release_id": "65b0423badca8d5162a2",
+  "schema_version": "1.0",
+  "sep": 102,
+  "shards": {
+    "test/gold": {
+      "path": "test/gold.jsonl",
+      "sha256": "da8fd6a1eebb95c451b9cf08ad9735a1b3e735b4011cde4ef85b377c2945adfd"
+    },
+    "test/inputs": {
+      "path": "test/inputs.jsonl",
+      "sha256": "d91bcbebe360c5e4471c08b4c28d4d9f179a2000b8cfb8ee35c733c8ffc9be01"
+    },
+    "train/gold": {
+      "path": "train/gold.jsonl",
+      "sha256": "d2e0283d65444793164ce155a16a1fd26ed0d672beda0d3734ca872d88df2b7d"
+    },
+    "train/inputs": {
+      "path": "train/inputs.jsonl",
+      "sha256": "def0b1e3575c344a051dd88595c9b289d4e6942a1d06c867a63ecc65cac02f97"
+    },
+    "val/gold": {
+      "path": "val/gold.jsonl",
+      "sha256": "cc8fa6e16f7e43c6858eec3a872b0e9e3cb313d5e7cb315c18a1f7012aee5fc8"
+    },
+    "val/inputs": {
+      "path": "val/inputs.jsonl",
+      "sha256": "508cf43ce3ca720bad7d94664105722c68b82cef40eefc7fa7a7432113935613"
+    }
+  },
+  "source_revision": "bdd8a4fec7492d60e01634d99b0204dc6bd8baea",
+  "source_sha256": "2e5f07b21cabd54a828f67bc7e61c60bf06d8fc7944b5e5cdc0e92435bc9405d",
+  "split_sentences_sha256": {
+    "test": "da8fd6a1eebb95c451b9cf08ad9735a1b3e735b4011cde4ef85b377c2945adfd",
+    "train": "d2e0283d65444793164ce155a16a1fd26ed0d672beda0d3734ca872d88df2b7d",
+    "val": "cc8fa6e16f7e43c6858eec3a872b0e9e3cb313d5e7cb315c18a1f7012aee5fc8"
+  },
+  "split_sha256": "00a0339d4295332f0252cca32ceeabcb1ea02c34f5fd2f62bf93184d6378daed",
+  "tokenizer_revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+  "tokenizer_sha256": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98",
+  "tokenizers_version": "0.22.2",
+  "type_sha256": "27170b4efdb14f9e0b5003576a2b5de515da0a75847eea85be52673abd7bf66e",
+  "types": [
+    "FOOD",
+    "TOOL",
+    "DURATION",
+    "QUANTITY",
+    "ACTION_BY_CHEF",
+    "ACTION_BY_CHEF_DISCONTINUOUS",
+    "ACTION_BY_FOOD",
+    "ACTION_BY_TOOL",
+    "FOOD_STATE",
+    "TOOL_STATE"
+  ],
+  "window_overlap": 24
+}

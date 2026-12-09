@@ -1,0 +1,9 @@
+{
+  "candidate_pairs": 37,
+  "decisions": "Exact text+labels collapse. Other candidates require a recorded decision. Linked recipes remain in one split.",
+  "matching": "all gold pairs; word/punctuation token shingles (5 or shorter whole recipe), title from source ID",
+  "near_review": 0.7,
+  "near_strong": 0.85,
+  "normalization": "Unicode NFKC, casefold, collapse whitespace",
+  "pending_pairs": 0
+}

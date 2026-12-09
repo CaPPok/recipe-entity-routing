@@ -1,0 +1,12 @@
+{
+  "Action by chef": "ACTION_BY_CHEF",
+  "Action by food": "ACTION_BY_FOOD",
+  "Action by tool": "ACTION_BY_TOOL",
+  "Discontinuous Action by Chef": "ACTION_BY_CHEF_DISCONTINUOUS",
+  "Duration": "DURATION",
+  "Food": "FOOD",
+  "Food state": "FOOD_STATE",
+  "Quantity": "QUANTITY",
+  "Tool": "TOOL",
+  "Tool state": "TOOL_STATE"
+}

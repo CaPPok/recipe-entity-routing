@@ -1,0 +1,3 @@
+model,revision,lineage,decision,source
+google-bert/bert-base-uncased,86b5e0934494bd15c9632b12f734a8a67f723594,General-purpose BERT; BookCorpus and English Wikipedia at pretraining per card,tokenizer verified; base weights candidate for B,https://huggingface.co/google-bert/bert-base-uncased
+Published RecipeBERT/RecipeRoBERTa variants,,ERFG and/or ReciFineGold exposure varies by checkpoint,excluded from primary comparison,https://aclanthology.org/2026.findings-eacl.210/

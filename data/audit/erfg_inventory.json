@@ -1,0 +1,59 @@
+{
+  "gold_screen": {
+    "candidate_pairs": 0,
+    "erfg_recipes": 300,
+    "gold_recipes": 500,
+    "method": "token 5-gram Jaccard on ERFG token sequence and canonical Gold text",
+    "near_threshold": 0.7
+  },
+  "license": "No explicit license file in the pinned public repository",
+  "r-100": {
+    "flow_files": 100,
+    "flow_relation_rows": 5918,
+    "list_files": 100,
+    "observed_sentences": 1006,
+    "recipes": 100,
+    "url_metadata_rows": 105,
+    "valid_token_rows": 13820
+  },
+  "r-200": {
+    "flow_files": 200,
+    "flow_relation_rows": 9949,
+    "list_files": 200,
+    "nonstandard_list_rows": 7,
+    "observed_sentences": 1837,
+    "recipes": 200,
+    "url_metadata_rows": 200,
+    "valid_token_rows": 24404
+  },
+  "raw_files": {
+    "README.md": {
+      "bytes": 3049,
+      "sha256": "4b204b525d891c94db54e4123947bdfe1be23dded665cdd5ad84d31e38a27773"
+    },
+    "r-100.json": {
+      "bytes": 15014,
+      "sha256": "5b7ce1708601cc416015a85d46eb1db91b4d4130ecce407dcd43e44d98d45f70"
+    },
+    "r-100.zip": {
+      "bytes": 179783,
+      "sha256": "5c770f56e9cbda9e020f87d759fff26af4bb99d5a9e907ade5064d069616d3fa"
+    },
+    "r-200.json": {
+      "bytes": 30481,
+      "sha256": "7d6ba312c84ce0bf81a920540e518f6509b1dae482c305168cbea22dde4276d8"
+    },
+    "r-200.zip": {
+      "bytes": 310458,
+      "sha256": "b766ef3f1cb7ade75f4a89bd138d026706af16d110a1f07c1ae293206caf45d1"
+    }
+  },
+  "revision": "6ce54d6cde1d272eb33f218491ab7296c9e776a0",
+  "role": "local descriptive audit",
+  "schema": [
+    ".list: step, sentence, token coordinate, token text, POS, BIO tag",
+    ".flow: source coordinate triplet, edge label, target coordinate triplet"
+  ],
+  "source": "https://github.com/yamakata/recipe_dataset",
+  "training_rows": 0
+}

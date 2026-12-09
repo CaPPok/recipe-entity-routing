@@ -1,0 +1,14 @@
+{
+  "basis": "train only",
+  "include_empty": true,
+  "include_multi_segment_or_overlapping": true,
+  "long_sentence_subwords_gt": 17.0,
+  "mixed_action_state": "Any ACTION_BY_* plus FOOD_STATE or TOOL_STATE",
+  "multi_type_min": 4,
+  "rare_types": [
+    "ACTION_BY_TOOL",
+    "ACTION_BY_CHEF_DISCONTINUOUS",
+    "ACTION_BY_FOOD"
+  ],
+  "split_sha256": "00a0339d4295332f0252cca32ceeabcb1ea02c34f5fd2f62bf93184d6378daed"
+}

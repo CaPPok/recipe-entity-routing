@@ -1,0 +1,12 @@
+[
+  ["FOOD", "Food", "Edible ingredients and intermediate food products."],
+  ["TOOL", "Tool", "Cooking utensils, equipment and containers."],
+  ["DURATION", "Duration", "How long a cooking step or process lasts."],
+  ["QUANTITY", "Quantity", "Amounts of ingredients or food being used."],
+  ["ACTION_BY_CHEF", "Action by chef", "Deliberate actions performed by the cook."],
+  ["ACTION_BY_CHEF_DISCONTINUOUS", "Discontinuous Action by Chef", "The separately tagged continuation of a cook's compound action."],
+  ["ACTION_BY_FOOD", "Action by food", "Processes or actions where the food is the agent."],
+  ["ACTION_BY_TOOL", "Action by tool", "Processes or actions where a cooking tool is the agent."],
+  ["FOOD_STATE", "Food state", "Physical properties and conditions of food."],
+  ["TOOL_STATE", "Tool state", "Properties, readiness or conditions of cooking equipment."]
+]

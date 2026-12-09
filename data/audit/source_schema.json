@@ -1,0 +1,27 @@
+{
+  "gold": {
+    "coordinates": "zero-based half-open Python str indices into source recipe text",
+    "counts": {
+      "collapsed": 0,
+      "groups": 500,
+      "input_rows": 500,
+      "quarantined": 0,
+      "recipes": 500,
+      "sentences": 2737,
+      "source_spans": 10962,
+      "spans": 10962,
+      "valid_rows": 500
+    },
+    "fields": {
+      "id": "str",
+      "label": "list[{start:int,end:int,tag:str}]",
+      "text": "str"
+    },
+    "link_fields": [],
+    "observed_keys": {
+      "dict:id,label,text": 500
+    },
+    "row_unit": "recipe",
+    "source_split": "train"
+  }
+}
