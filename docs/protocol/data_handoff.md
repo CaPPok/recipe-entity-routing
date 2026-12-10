@@ -1,14 +1,14 @@
 # Bàn giao dữ liệu, EDA và tiền xử lý
 
-Ngày 9/12/2026. Release dữ liệu `3905b4e1f0fbdf63e175` sẵn sàng để B tích hợp. Xem [manifest cục bộ](../../data/processed/3905b4e1f0fbdf63e175/manifest.json), [hợp đồng dữ liệu](data_contract.md) và [lệnh tái lập](../../README.md#7-running-the-project).
+Ngày 10/12/2026. B đã kiểm tra release `0c1f18acee6a7e6b43e8` trên Python 3.14.6. Sáu shard trùng từng byte với bản tham chiếu `65b0423badca8d5162a2` của A. [Biên bản B0](b0_acceptance.md). Xem [manifest cục bộ](../../data/processed/0c1f18acee6a7e6b43e8/manifest.json), [hợp đồng dữ liệu](data_contract.md) và [lệnh tái lập](../../README.md#7-running-the-project).
 
 | Khóa | Giá trị |
 | --- | --- |
-| SHA-256 manifest | `56179670b5b1a431311995a2c6bc5a06e6ec53ec87f975578522f96f78821a74` |
+| SHA-256 manifest | `cf02a684c12c9e2a82bb072d49f919664eb9af0bb5944311ba1d701eef4c1521` |
 | SHA-256 split | `00a0339d4295332f0252cca32ceeabcb1ea02c34f5fd2f62bf93184d6378daed` |
 | Phiên bản schema | 1.0 |
 | Seed split | 42 |
-| Commit nền của repo | `9afc2449049cb985aeb62c1f3291d5d9ab013de4`. Mã đang ở working tree, có checksum riêng trong manifest. |
+| Commit nền của repo | `1591b52178168c9271477fe84ebb385dc6b0dc3e` khi chạy encode. Chữ ký `src/data` không đổi. |
 
 ## Kết quả đã kiểm tra
 
@@ -24,7 +24,7 @@ Train có trung bình 2,90 loại/câu, p95 là 5 và 12 câu không có loại 
 
 Mỗi view BIO có 17 span train và 8 span validation không thể khôi phục chính xác vì biên rơi trong token hoặc chạm whitespace. Pipeline mask các token bị ảnh hưởng, giữ nguyên annotation gốc cho đánh giá và vẫn dùng sự hiện diện của type làm target router. Ở train và validation, mọi span còn lại đều khớp khi tái dựng từ BIO. [Bảng coverage](../../data/audit/coverage_by_type.csv), [spot check](../../data/audit/sample_review.md).
 
-10 test đã đạt. Ba notebook đã chạy từ đầu đến cuối trên kernel Jupyter. Dựng lại trên working copy sạch với cùng snapshot và môi trường Python cho kết quả trùng checksum trên 14 tệp đối chiếu. Lệnh tải Gold, tokenizer và byte range Silver cũng đã chạy trong thư mục tạm trống. [Smoke CPU](../../data/audit/data_smoke.json), [kiểm tra notebook](../../data/audit/notebook_verification.json), [checksum lần dựng lại](../../data/audit/rebuild_verification.json).
+**Bằng chứng lịch sử của A.** Báo cáo rebuild 14 tệp ghi release `3905b4e1f0fbdf63e175`. Kết quả B0 được lưu riêng. 10 test đã đạt. Ba notebook đã chạy từ đầu đến cuối trên kernel Jupyter. Dựng lại trên working copy sạch với cùng snapshot và môi trường Python cho kết quả trùng checksum trên 14 tệp đối chiếu. Lệnh tải Gold, tokenizer và byte range Silver cũng đã chạy trong thư mục tạm trống. [Smoke CPU](../../data/audit/data_smoke.json), [kiểm tra notebook](../../data/audit/notebook_verification.json), [checksum lần dựng lại](../../data/audit/rebuild_verification.json).
 
 ## Đối chiếu đặc tả CO3133
 
@@ -45,7 +45,7 @@ Mỗi view BIO có 17 span train và 8 span validation không thể khôi phục
 - S5-01 và mục 14. Hai notebook EDA và một notebook walkthrough gọi CLI hoặc đọc artifact đã tạo. README và contract có cách chạy và cấu trúc dữ liệu bàn giao.
 - S6-01 và mục 10. Phần Dataset, EDA và Preprocessing đã có bản thảo. Theo phân công mới trong PLANNING.md, training setup, E1/E2, evaluator và kết quả thí nghiệm thuộc B, dù bảng phân vai trong Google Docs cũ giao một số mục này cho A.
 
-B cần xác nhận ba kiểu batch, phiên bản prompt và quy tắc giải mã trước khi tối ưu. Chưa có ký nhận của B hay khóa test chung. Kết quả ở đây phục vụ release dữ liệu và chưa chốt quyết định go/no-go mô hình. [Google Docs của nhóm](https://docs.google.com/document/d/1SlAl12uxgHstm3xe7WVR3Mv6IdsuonRYbK_bRESExao/edit), [PLANNING.md](../../PLANNING.md).
+B0 đã kiểm tra ba kiểu batch, prompt và tính toàn vẹn release. B1 cần chốt quy tắc giải mã và kiểm tra evaluator. Chưa có khóa test chung. Kết quả ở đây phục vụ release dữ liệu và chưa chốt quyết định go/no-go mô hình. [Google Docs của nhóm](https://docs.google.com/document/d/1SlAl12uxgHstm3xe7WVR3Mv6IdsuonRYbK_bRESExao/edit), [PLANNING.md](../../PLANNING.md).
 
 ## Bổ sung ERFG và notebook
 

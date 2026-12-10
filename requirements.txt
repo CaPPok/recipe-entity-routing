@@ -1,9 +1,10 @@
 # Data pipeline. PyTorch can be preinstalled with the training host's CUDA build.
-PyYAML==6.0.3
-tokenizers==0.22.2
-matplotlib==3.10.8
-numpy==1.26.4
-pytest==9.0.2
-nbclient==0.10.4
-ipykernel==7.2.0
-torch>=2.2.2,<3
+PyYAML
+tokenizers
+matplotlib
+numpy
+pytest
+nbclient
+ipykernel
+torch
+transformers

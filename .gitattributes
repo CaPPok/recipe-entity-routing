@@ -1,0 +1,12 @@
+# Hashes in the data release are SHA-256 of bytes on disk.
+* text=auto eol=lf
+
+# Preserve source snapshots byte-for-byte, even when they look like text.
+data/raw/** -text !eol
+*.zip -text !eol
+*.png -text !eol
+*.pdf -text !eol
+*.pt -text !eol
+*.safetensors -text !eol
+*.bat text eol=crlf
+*.cmd text eol=crlf

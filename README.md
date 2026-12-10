@@ -64,7 +64,7 @@ Entity offsets must be returned in the actual prediction output and evaluated wi
 recipe-entity-routing/
 ├── configs/                        # Training and evaluation configurations
 ├── data/
-│   ├── raw/                         # Downloaded source data (not committed)
+│   ├── raw/                         # Source snapshots (see data handling below)
 │   ├── interim/                     # Parsed records before final processing
 │   ├── processed/                   # Tokenized examples and derived labels
 │   ├── splits/                      # Recipe-level split IDs and manifests
@@ -96,7 +96,7 @@ recipe-entity-routing/
 └── README.md
 ```
 
-The repository includes the data pipeline and EDA. The remaining directories provide locations for model training, evaluation and the manuscript.
+The repository includes the data pipeline, EDA and B0 checks. Smoke results are in `outputs/acceptance/b0/`. The experiment commands below are planned.
 
 ## 4. Research workflow and responsibilities
 
@@ -139,14 +139,33 @@ A reduced encoder-call count is not a substitute for measured end-to-end latency
 
 ## 7. Running the project
 
-Member A's pipeline runs from the repository root on Python 3.11 or 3.12. Install a compatible PyTorch/CUDA build first on the training host. The current data release was checked with Python 3.12 and CPU PyTorch 2.2.2.
+Use **Python 3.14** from the repository root. The [B0 acceptance record](docs/protocol/b0_acceptance.md) lists the versions actually tested on the RTX 5050 Laptop. Dependencies in `requirements.txt` are unpinned. Set up the environment once in Windows PowerShell. If `.venv` already exists, verify its Python version and reuse it.
+
+```powershell
+python --version
+python -m venv .venv
+$py = ".\.venv\Scripts\python.exe"
+& $py -m pip install torch --index-url https://download.pytorch.org/whl/cu128
+& $py -m pip install -r requirements.txt
+& $py -m pip check
+& $py -m scripts.check_cuda --output outputs/acceptance/b0/cuda-py314.json
+```
+
+The CUDA check uses synthetic inputs and a randomly initialized BERT-base token classifier. It checks matrix multiplication, FP32 and AMP gradients and peak allocated memory without updating weights.
+
+**Using the existing split**. On a fresh checkout with the verified interim files and train EDA, materialize the local release before loading it. The encode stage preserves recipe assignments. Run this stage again only when rebuilding the data environment, never inside training or evaluation.
+
+```powershell
+& $py -m scripts.prepare_data --config configs/data.yaml --stage encode
+& $py -m pytest -q tests/data
+& $py -m scripts.validate_data --config configs/data.yaml --smoke-size 64 --output-dir outputs/acceptance/b0
+```
+
+The B0 release is `0c1f18acee6a7e6b43e8`. The release ID includes the installed `tokenizers` version. Compare hashes against the acceptance record before using a rebuild. Stop for review on drift. Do not edit hashes. A fresh build may have a different manifest digest because it records the build commit and Python version.
+
+**Full data rebuild by Member A**. Use a separate clean checkout and activate its environment first. These commands include partition creation and regenerate audit evidence.
 
 ```bash
-python -m venv .venv
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-# macOS/Linux: source .venv/bin/activate
-python -m pip install -r requirements.txt
-
 python -m scripts.audit_dataset --config configs/data.yaml --download
 python -m scripts.audit_erfg --download
 python -m scripts.prepare_data --config configs/data.yaml --stage split
@@ -158,7 +177,7 @@ python -m pytest -q tests/data
 
 `audit_dataset --download` retrieves the byte-pinned gold JSONL and tokenizer. `audit_erfg --download` retrieves and audits the two pinned ERFG archives for local descriptive analysis. `run_eda --download-silver` verifies a 24 MiB HTTP range and samples 10,000 rows for recipe-level Silver diagnostics. With cached inputs, omit the download flags. See the [dataset inventory](data/audit/dataset_inventory.md) for source terms, snapshot paths and manual staging.
 
-With verified inputs and a completed audit, `python -m scripts.prepare_data --config configs/data.yaml` runs split, train EDA and encode. `python -m scripts.run_eda --split val` generates separate diagnostic tables. The main analysis uses train only. Raw text, intermediate text and encoded shards are stored in ignored directories. For the three model-facing views, load the manifest named in `data/processed/latest.json`.
+With verified inputs and a completed audit, `python -m scripts.prepare_data --config configs/data.yaml` runs split, train EDA and encode. `python -m scripts.run_eda --split val` generates separate diagnostic tables. The main analysis uses train only. Historical raw, interim and processed files including test gold are tracked in Git. Ignore rules keep newly generated data directories local. Keep this checkout private until redistribution terms and packaging have been reviewed. For the three model-facing views, load the manifest named in `data/processed/latest.json`.
 
 Planned model commands for Member B
 

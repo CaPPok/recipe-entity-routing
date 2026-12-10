@@ -1,0 +1,125 @@
+{
+  "manifest_sha256": "cf02a684c12c9e2a82bb072d49f919664eb9af0bb5944311ba1d701eef4c1521",
+  "release_id": "0c1f18acee6a7e6b43e8",
+  "sample_round_trip_count": 10,
+  "smoke_size_per_view": 64,
+  "split_sha256": "00a0339d4295332f0252cca32ceeabcb1ea02c34f5fd2f62bf93184d6378daed",
+  "test_access": "locked",
+  "torch": "2.11.0+cu128",
+  "views": {
+    "joint": {
+      "available_records": 1634,
+      "batch_shapes": [
+        [
+          8,
+          20
+        ],
+        [
+          8,
+          25
+        ],
+        [
+          8,
+          15
+        ],
+        [
+          8,
+          22
+        ],
+        [
+          8,
+          21
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          8,
+          15
+        ],
+        [
+          8,
+          25
+        ]
+      ],
+      "records_checked": 64
+    },
+    "ka": {
+      "available_records": 16340,
+      "batch_shapes": [
+        [
+          8,
+          34
+        ],
+        [
+          8,
+          35
+        ],
+        [
+          8,
+          28
+        ],
+        [
+          8,
+          46
+        ],
+        [
+          8,
+          27
+        ],
+        [
+          8,
+          25
+        ],
+        [
+          8,
+          32
+        ],
+        [
+          8,
+          34
+        ]
+      ],
+      "records_checked": 64
+    },
+    "router": {
+      "available_records": 1634,
+      "batch_shapes": [
+        [
+          8,
+          20
+        ],
+        [
+          8,
+          25
+        ],
+        [
+          8,
+          15
+        ],
+        [
+          8,
+          22
+        ],
+        [
+          8,
+          21
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          8,
+          15
+        ],
+        [
+          8,
+          25
+        ]
+      ],
+      "records_checked": 64
+    }
+  }
+}

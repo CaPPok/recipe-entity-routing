@@ -1,0 +1,48 @@
+{
+  "capability": [
+    12,
+    0
+  ],
+  "compiled_arches": [
+    "sm_75",
+    "sm_80",
+    "sm_86",
+    "sm_90",
+    "sm_100",
+    "sm_120"
+  ],
+  "cuda_runtime": "12.8",
+  "cudnn": 91900,
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "input": "synthetic",
+  "input_shape": [
+    2,
+    128
+  ],
+  "matmul": "pass",
+  "model": "random BertForTokenClassification, BERT-base dimensions",
+  "optimizer_steps": 0,
+  "parameters": 108907797,
+  "python": "3.14.6",
+  "runs": [
+    {
+      "amp": false,
+      "encoder_and_head_gradients": "pass",
+      "logits_dtype": "torch.float32",
+      "loss_finite": true,
+      "peak_allocated_bytes": 899649024
+    },
+    {
+      "amp": true,
+      "encoder_and_head_gradients": "pass",
+      "logits_dtype": "torch.bfloat16",
+      "loss_finite": true,
+      "peak_allocated_bytes": 895312896
+    }
+  ],
+  "seed": 42,
+  "tokenizers": "0.23.3",
+  "torch": "2.11.0+cu128",
+  "total_bytes": 8546484224,
+  "transformers": "5.17.0"
+}

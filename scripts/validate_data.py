@@ -2,6 +2,7 @@
 import argparse
 import random
 from itertools import islice
+from pathlib import Path
 
 import torch
 
@@ -10,7 +11,7 @@ from src.data.io import IGNORE, ROOT, config, file_hash, read_json, write_jsonl,
 from src.data.release import DataRelease, check_projection, make_loader
 
 
-def run(cfg, smoke_size):
+def run(cfg, smoke_size, output_dir=None):
     processed = ROOT / "data/processed"
     latest = read_json(processed / "latest.json")
     manifest = processed / latest["release_id"] / "manifest.json"
@@ -49,8 +50,10 @@ def run(cfg, smoke_size):
         assert all(entity["actual_surfaces"] == entity["surfaces"] for entity in sample_entities)
         example_log.append({"sentence_id": row["sentence_id"], "text": row["text"],
                             "entities": sample_entities, "projection_exceptions": exceptions})
-    audit = ROOT / "data/audit"
-    write_jsonl(audit / "train_span_review.jsonl", example_log)
+    audit = ROOT / "data/audit" if output_dir is None else Path(output_dir)
+    # Keep A's original review and avoid copying recipe text into B's reports.
+    if output_dir is None:
+        write_jsonl(audit / "train_span_review.jsonl", example_log)
     test_shard = release.meta["shards"]["test/inputs"]
     assert file_hash(manifest.parent / test_shard["path"]) == test_shard["sha256"]
     result = {"release_id": release.meta["release_id"], "manifest_sha256": file_hash(manifest),
@@ -65,8 +68,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", default="configs/data.yaml")
     parser.add_argument("--smoke-size", type=int, choices=range(32,129,8), default=64, metavar="32..128 (step 8)")
+    parser.add_argument("--output-dir", type=Path, help="Write only a summary here, preserving the original audit")
     args = parser.parse_args()
-    print(run(config(args.config), args.smoke_size))
+    print(run(config(args.config), args.smoke_size, args.output_dir))
 
 
 if __name__ == "__main__":

@@ -6,3 +6,11 @@ __pycache__/
 .env
 *.pt
 *.safetensors
+
+# Keep new snapshots, derived data and text-bearing predictions local.
+# This does not remove files already tracked by Git.
+/data/raw/**
+/data/interim/**
+/data/processed/*/
+/outputs/predictions/*.jsonl
+/outputs/experiments/**/predictions*.jsonl
