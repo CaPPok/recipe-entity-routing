@@ -5,6 +5,7 @@ __pycache__/
 .ipynb_checkpoints/
 .env
 *.pt
+*.partial
 *.safetensors
 
 # Keep new snapshots, derived data and text-bearing predictions local.
@@ -14,3 +15,5 @@ __pycache__/
 /data/processed/*/
 /outputs/predictions/*.jsonl
 /outputs/experiments/**/predictions*.jsonl
+
+docs/

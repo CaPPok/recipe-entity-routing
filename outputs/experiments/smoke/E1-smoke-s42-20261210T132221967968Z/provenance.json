@@ -1,0 +1,71 @@
+{
+  "bins": {
+    "basis": "train only",
+    "include_empty": true,
+    "include_multi_segment_or_overlapping": true,
+    "long_sentence_subwords_gt": 17.0,
+    "mixed_action_state": "Any ACTION_BY_* plus FOOD_STATE or TOOL_STATE",
+    "multi_type_min": 4,
+    "rare_types": [
+      "ACTION_BY_TOOL",
+      "ACTION_BY_CHEF_DISCONTINUOUS",
+      "ACTION_BY_FOOD"
+    ],
+    "split_sha256": "00a0339d4295332f0252cca32ceeabcb1ea02c34f5fd2f62bf93184d6378daed"
+  },
+  "code": {
+    "scripts/audit_dataset.py": "6d5fffc961acfc12582d6da85d468bc9f8984d86cc1e79992efd16c048b611b7",
+    "scripts/audit_erfg.py": "84b2075fecc53cd7a86b2368d5ecbda3de76b0eabe763bbfe3116fef52268e28",
+    "scripts/check_cuda.py": "304fe904866f0a30f7c4e8d3192ddfce19b0245c41f030c733a788bc47645099",
+    "scripts/evaluate.py": "0ac2bff47b54f49865a1ea3bac80f1cc5dbeb11295d2e6cb22fb4d3652456bbd",
+    "scripts/predict.py": "b101f214bdd1de6f938386a9efba40558b9d4cb3862a9d98d3c8519c4be76b09",
+    "scripts/prepare_data.py": "9e96023353ee9d48ed9c2ae098799f49fbc67ce51cfadf6c3d2b6d41d531ec25",
+    "scripts/run_eda.py": "8e7296e27ed69287eb319cd4d82cdbc52d91f6fdce1234debd3e8e7afd6a6704",
+    "scripts/train.py": "0f127d0f27d937da9202c596a865a1fcd96e7936abaa209b96fa7d80ac2497dc",
+    "scripts/validate_data.py": "bdbd9f16ab82ce0a6873ef1b880b6a3651c8f32fe914440684ba05588f88a662",
+    "src/data/dedup.py": "d8aae99a6bc71695dabb73277c1cb18efb2de093952b3a3bc2046a044ba70de5",
+    "src/data/eda.py": "3ca42d507a170f592619282d104a32b8af890b622854c8777a0b1e4dba19b223",
+    "src/data/encode.py": "ea2a5bf899566c00ebbac8733bfc1c906fdb720b505244ccd7c4ebe656a58544",
+    "src/data/io.py": "0ab91d9da01b741cedb1ef9911ad73579ee2eeab7c957619aeef41457eb817cd",
+    "src/data/parse.py": "74c1d1fdbb9223853178be9e3e1244f014ff63bb19c30b8ce4d054cfe4587e52",
+    "src/data/pipeline.py": "7ca287753bd9516ecb81b5980b15ae72550b5e341cf1395d569315360a7e1ce6",
+    "src/data/release.py": "81fa15c6ad718ef21865f362fd9931d779ee1df4bf95d346de6a7e448b9703f6",
+    "src/data/schema.py": "0aa9917e652822d3ec6f3b4c98cbff4ed5f4c0dd42c6b510617f5ac6785265cf",
+    "src/data/silver.py": "0e220df32ba7ca27c6c19d98dbf5cc869e0b4483860a011161b9ff4a4f9e45a3",
+    "src/data/sources.py": "009ff2f82400aec500481064013229fea0d2650b8f4732857846b1bf8d43ec42",
+    "src/evaluation/exact_span.py": "d5d3d6a14a8b180b533c5629b2d0dc102cf5f97e39320788133ab05dea9fd700",
+    "src/evaluation/routing.py": "872fd8500bab7a0a0974e6dd79976d5f7aab41f0209500e3006020184b8662c2",
+    "src/evaluation/validation.py": "ba21a6c4389470d237a93664c54c6e4589a9fabf3f7b977af028b85bb1c02596",
+    "src/inference/decode.py": "89b578803fa6d41c6bc500081608d4cc6a24bea3dfce643be66f83af803403c9",
+    "src/inference/joint.py": "9ea4d16439ea98f2e7fd62a02a0441e83f7f51a612d89c2532df07e707c4cf54",
+    "src/models/joint.py": "b111244cb88c165b6b28baf52fe18081d0fd42f29925be4d76200a5caa910315",
+    "src/training/runtime.py": "9dff127a8fececdb8c80367af341038d08922a7cf0ce9139f82202c1f11bca45",
+    "src/training/trainer.py": "0f20cd8a80981a3c7d6e2a9d0c1730eecf2cf4945331678017e00753e066d7a3",
+    "src/utils/cuda_smoke.py": "c26e071ef9b65dae00734c5a20c6d821be18a2e174dbc5c099d1b153f9e5a434"
+  },
+  "command": [
+    "C:\\BPH\\ProjectGithub\\recipe-entity-routing\\scripts\\train.py",
+    "--config",
+    "configs/joint.yaml",
+    "--seed",
+    "42",
+    "--smoke"
+  ],
+  "commit": "8820afb818b79ec5f6c574411c186f0377f0ba25",
+  "cuda": "12.8",
+  "cudnn_deterministic": true,
+  "deterministic_algorithms": false,
+  "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "driver": "610.91",
+  "git_status": "?? configs/joint.yaml\n?? outputs/experiments/smoke/\n?? scripts/evaluate.py\n?? scripts/predict.py\n?? scripts/train.py\n?? src/evaluation/exact_span.py\n?? src/evaluation/routing.py\n?? src/evaluation/validation.py\n?? src/inference/decode.py\n?? src/inference/joint.py\n?? src/models/joint.py\n?? src/training/runtime.py\n?? src/training/trainer.py",
+  "manifest_sha256": "cf02a684c12c9e2a82bb072d49f919664eb9af0bb5944311ba1d701eef4c1521",
+  "model": {
+    "initialization": "random-smoke"
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.6",
+  "release_id": "0c1f18acee6a7e6b43e8",
+  "run_id": "E1-smoke-s42-20261210T132221967968Z",
+  "split_sha256": "00a0339d4295332f0252cca32ceeabcb1ea02c34f5fd2f62bf93184d6378daed",
+  "torch": "2.11.0+cu128"
+}

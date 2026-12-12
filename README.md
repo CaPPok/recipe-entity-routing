@@ -96,7 +96,7 @@ recipe-entity-routing/
 └── README.md
 ```
 
-The repository includes the data pipeline, EDA and B0 checks. Smoke results are in `outputs/acceptance/b0/`. The experiment commands below are planned.
+The repository includes the data pipeline, EDA, B0 checks, exact-span scoring and the E1 joint baseline. B0 smoke results are in `outputs/acceptance/b0/`.
 
 ## 4. Research workflow and responsibilities
 
@@ -179,16 +179,27 @@ python -m pytest -q tests/data
 
 With verified inputs and a completed audit, `python -m scripts.prepare_data --config configs/data.yaml` runs split, train EDA and encode. `python -m scripts.run_eda --split val` generates separate diagnostic tables. The main analysis uses train only. Historical raw, interim and processed files including test gold are tracked in Git. Ignore rules keep newly generated data directories local. Keep this checkout private until redistribution terms and packaging have been reviewed. For the three model-facing views, load the manifest named in `data/processed/latest.json`.
 
-Planned model commands for Member B
+### E1 training and validation
 
-```bash
+Use the active Python 3.14 environment. The initial pretrained run needs the pinned BERT configuration and weights from Hugging Face or the local cache. The [joint configuration](configs/joint.yaml) specifies the expected revision and weight digest. A missing pretrained checkpoint fails the run. Smoke mode uses random weights in a separate directory.
+
+```powershell
+python -m pytest -q tests/evaluation
+python -m scripts.train --config configs/joint.yaml --seed 42 --smoke
 python -m scripts.train --config configs/joint.yaml --seed 42
-python -m scripts.train --config configs/full_ka.yaml --seed 42
-python -m scripts.train --config configs/router.yaml --seed 42
-python -m scripts.evaluate --config configs/router.yaml --split val
-python -m scripts.benchmark --run outputs/experiments/proposed/RUN_ID --batch-size 1
-python -m scripts.predict --config configs/router.yaml --text "Cook the onions for 5 minutes."
 ```
+
+Use the run directory printed by the training command. For the recorded seed-42 run on this machine, replay validation and predict on raw text with the following commands.
+
+```powershell
+$run = "outputs/experiments/baselines/E1-s42-20261210T132315077429Z"
+python -m scripts.evaluate --run $run --split val
+python -m scripts.predict --run $run --text "Add salt. Cook for 5 minutes."
+```
+
+An interrupted full run with a complete epoch checkpoint can resume via `python -m scripts.train --resume <run-directory>`. Keep its source, config, data and pretrained weights unchanged. A completed run cannot be resumed. Checkpoints and row-level predictions are local and ignored by Git. A fresh checkout needs to train its own run or retrieve the matching checkpoint from the team, then verify the recorded SHA-256. The [scoring protocol](docs/protocol/metric_spec.md) defines entity matching and checkpoint selection.
+
+The current CLI accepts validation only. E2 and routing experiments, end-to-end benchmarks and the jointly reviewed test campaign are later phases.
 
 ## 8. Notebook demonstration order
 

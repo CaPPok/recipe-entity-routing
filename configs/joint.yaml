@@ -1,0 +1,17 @@
+experiment: E1
+release_id: 0c1f18acee6a7e6b43e8
+backbone: google-bert/bert-base-uncased
+revision: 86b5e0934494bd15c9632b12f734a8a67f723594
+weights_sha256: 68d45e234eb4a928074dfd868cead0219ab85354cc53d20e772753c6bb9169d3
+seed: 42
+epochs: 5
+patience: 2
+batch_size: 8
+accumulation: 2
+eval_batch_size: 16
+lr: 0.00002
+weight_decay: 0.01
+warmup: 0.10
+clip: 1.0
+precision: bf16
+device: cuda

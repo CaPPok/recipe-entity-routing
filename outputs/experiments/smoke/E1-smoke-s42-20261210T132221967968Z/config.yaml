@@ -1,0 +1,17 @@
+accumulation: 2
+backbone: google-bert/bert-base-uncased
+batch_size: 8
+clip: 1.0
+device: cuda
+epochs: 1
+eval_batch_size: 16
+experiment: E1-smoke
+lr: 2.0e-05
+patience: 2
+precision: bf16
+release_id: 0c1f18acee6a7e6b43e8
+revision: 86b5e0934494bd15c9632b12f734a8a67f723594
+seed: 42
+smoke: true
+warmup: 0.1
+weight_decay: 0.01
