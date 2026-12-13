@@ -1,0 +1,14 @@
+{
+  "basis": "Member B explicit chat instruction",
+  "decision": "authorize_one_run",
+  "execution_digest": "aff498424e08dd6edbd5909a0fd039889bc74f85768c54aa51bad920afe5d69c",
+  "original_digest": "ca7197fca6a3390df89fbf289ae55ffd996bbc7a6ce0535bae95ea12bbf74102",
+  "protocol_diff_sha256": "82f3fc3f4b71ec4465a5275ebd8024366d2ec4f0c642f4714fc61581602d5c7f",
+  "recorded_at": "2026-12-13T08:59:19.134217+00:00",
+  "review_file_sha256": "6de3a24359b1af2e975ff754a19ffdb5e7e264116ef25021c07b8606ff4027b8",
+  "scope": "Waive separate local sign-offs for this lock only. No independent Member A attestation was recorded. No change to scientific settings or single-use rule.",
+  "source": {
+    "scripts/test_campaign.py": "ac564516dcaec2e924e6203c181e7028319afdf128eacd6088963b524e874594",
+    "src/evaluation/campaign.py": "2bc05b39bfdc726a8df303f0ea81c43c4b8cc47fab8178e0ce240c25a4e5256d"
+  }
+}

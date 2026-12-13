@@ -1,5 +1,7 @@
 # B0 · Nghiệm thu môi trường và dữ liệu
 
+**Evaluating Adaptive Routing for Recipe Entity Extraction**
+
 Ngày 10/12/2026, Windows, nhánh `main`, HEAD `1591b52178168c9271477fe84ebb385dc6b0dc3e`.
 Trước B0, `requirements.txt` đã được bỏ ràng buộc phiên bản. Giữ chính sách đó và thêm
 `transformers` cho kiểm tra BERT. Các số phiên bản bên dưới ghi lại lần chạy thực tế.

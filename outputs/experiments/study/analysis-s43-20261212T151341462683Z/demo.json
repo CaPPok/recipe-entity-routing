@@ -1,0 +1,541 @@
+{
+  "E1": {
+    "sentences": [
+      {
+        "entities": [
+          {
+            "end": 4,
+            "start": 0,
+            "text": "Heat",
+            "type": "ACTION_BY_CHEF"
+          },
+          {
+            "end": 12,
+            "start": 9,
+            "text": "oil",
+            "type": "FOOD"
+          },
+          {
+            "end": 23,
+            "start": 18,
+            "text": "large",
+            "type": "TOOL_STATE"
+          },
+          {
+            "end": 27,
+            "start": 24,
+            "text": "pan",
+            "type": "TOOL"
+          }
+        ],
+        "selected": null,
+        "start": 0
+      },
+      {
+        "entities": [
+          {
+            "end": 32,
+            "start": 29,
+            "text": "Add",
+            "type": "ACTION_BY_CHEF"
+          },
+          {
+            "end": 40,
+            "start": 33,
+            "text": "chopped",
+            "type": "FOOD_STATE"
+          },
+          {
+            "end": 47,
+            "start": 41,
+            "text": "onions",
+            "type": "FOOD"
+          },
+          {
+            "end": 56,
+            "start": 52,
+            "text": "cook",
+            "type": "ACTION_BY_CHEF"
+          },
+          {
+            "end": 70,
+            "start": 61,
+            "text": "5 minutes",
+            "type": "DURATION"
+          }
+        ],
+        "selected": null,
+        "start": 28
+      }
+    ],
+    "text": "Heat the oil in a large pan. Add chopped onions and cook for 5 minutes.",
+    "work": {
+      "forwards": 1,
+      "input_tokens": 21,
+      "padded_tokens": 22,
+      "pairs": 2,
+      "router_forwards": 0,
+      "selected": 0
+    }
+  },
+  "E2": {
+    "sentences": [
+      {
+        "entities": [
+          {
+            "end": 4,
+            "start": 0,
+            "text": "Heat",
+            "type": "ACTION_BY_CHEF"
+          },
+          {
+            "end": 12,
+            "start": 9,
+            "text": "oil",
+            "type": "FOOD"
+          },
+          {
+            "end": 23,
+            "start": 18,
+            "text": "large",
+            "type": "TOOL_STATE"
+          },
+          {
+            "end": 27,
+            "start": 24,
+            "text": "pan",
+            "type": "TOOL"
+          }
+        ],
+        "selected": [
+          "FOOD",
+          "TOOL",
+          "DURATION",
+          "QUANTITY",
+          "ACTION_BY_CHEF",
+          "ACTION_BY_CHEF_DISCONTINUOUS",
+          "ACTION_BY_FOOD",
+          "ACTION_BY_TOOL",
+          "FOOD_STATE",
+          "TOOL_STATE"
+        ],
+        "start": 0
+      },
+      {
+        "entities": [
+          {
+            "end": 32,
+            "start": 29,
+            "text": "Add",
+            "type": "ACTION_BY_CHEF"
+          },
+          {
+            "end": 40,
+            "start": 33,
+            "text": "chopped",
+            "type": "FOOD_STATE"
+          },
+          {
+            "end": 47,
+            "start": 41,
+            "text": "onions",
+            "type": "FOOD"
+          },
+          {
+            "end": 56,
+            "start": 52,
+            "text": "cook",
+            "type": "ACTION_BY_CHEF"
+          },
+          {
+            "end": 70,
+            "start": 61,
+            "text": "5 minutes",
+            "type": "DURATION"
+          }
+        ],
+        "selected": [
+          "FOOD",
+          "TOOL",
+          "DURATION",
+          "QUANTITY",
+          "ACTION_BY_CHEF",
+          "ACTION_BY_CHEF_DISCONTINUOUS",
+          "ACTION_BY_FOOD",
+          "ACTION_BY_TOOL",
+          "FOOD_STATE",
+          "TOOL_STATE"
+        ],
+        "start": 28
+      }
+    ],
+    "text": "Heat the oil in a large pan. Add chopped onions and cook for 5 minutes.",
+    "work": {
+      "forwards": 1,
+      "input_tokens": 408,
+      "padded_tokens": 480,
+      "pairs": 20,
+      "router_forwards": 0,
+      "selected": 20
+    }
+  },
+  "E5": {
+    "sentences": [
+      {
+        "entities": [
+          {
+            "end": 4,
+            "start": 0,
+            "text": "Heat",
+            "type": "ACTION_BY_CHEF"
+          },
+          {
+            "end": 12,
+            "start": 9,
+            "text": "oil",
+            "type": "FOOD"
+          },
+          {
+            "end": 23,
+            "start": 18,
+            "text": "large",
+            "type": "TOOL_STATE"
+          },
+          {
+            "end": 27,
+            "start": 24,
+            "text": "pan",
+            "type": "TOOL"
+          }
+        ],
+        "selected": [
+          "FOOD",
+          "TOOL",
+          "DURATION",
+          "QUANTITY",
+          "ACTION_BY_CHEF",
+          "ACTION_BY_TOOL",
+          "FOOD_STATE",
+          "TOOL_STATE"
+        ],
+        "start": 0
+      },
+      {
+        "entities": [
+          {
+            "end": 32,
+            "start": 29,
+            "text": "Add",
+            "type": "ACTION_BY_CHEF"
+          },
+          {
+            "end": 40,
+            "start": 33,
+            "text": "chopped",
+            "type": "FOOD_STATE"
+          },
+          {
+            "end": 47,
+            "start": 41,
+            "text": "onions",
+            "type": "FOOD"
+          },
+          {
+            "end": 56,
+            "start": 52,
+            "text": "cook",
+            "type": "ACTION_BY_CHEF"
+          },
+          {
+            "end": 70,
+            "start": 61,
+            "text": "5 minutes",
+            "type": "DURATION"
+          }
+        ],
+        "selected": [
+          "FOOD",
+          "DURATION",
+          "ACTION_BY_CHEF",
+          "ACTION_BY_CHEF_DISCONTINUOUS",
+          "ACTION_BY_FOOD",
+          "FOOD_STATE"
+        ],
+        "start": 28
+      }
+    ],
+    "text": "Heat the oil in a large pan. Add chopped onions and cook for 5 minutes.",
+    "work": {
+      "forwards": 1,
+      "input_tokens": 279,
+      "padded_tokens": 336,
+      "pairs": 14,
+      "router_forwards": 1,
+      "selected": 14
+    }
+  },
+  "E5_tau_0.05": {
+    "sentences": [
+      {
+        "entities": [
+          {
+            "end": 4,
+            "start": 0,
+            "text": "Heat",
+            "type": "ACTION_BY_CHEF"
+          },
+          {
+            "end": 12,
+            "start": 9,
+            "text": "oil",
+            "type": "FOOD"
+          },
+          {
+            "end": 23,
+            "start": 18,
+            "text": "large",
+            "type": "TOOL_STATE"
+          },
+          {
+            "end": 27,
+            "start": 24,
+            "text": "pan",
+            "type": "TOOL"
+          }
+        ],
+        "selected": [
+          "FOOD",
+          "TOOL",
+          "DURATION",
+          "QUANTITY",
+          "ACTION_BY_CHEF",
+          "ACTION_BY_CHEF_DISCONTINUOUS",
+          "ACTION_BY_FOOD",
+          "ACTION_BY_TOOL",
+          "FOOD_STATE",
+          "TOOL_STATE"
+        ],
+        "start": 0
+      },
+      {
+        "entities": [
+          {
+            "end": 32,
+            "start": 29,
+            "text": "Add",
+            "type": "ACTION_BY_CHEF"
+          },
+          {
+            "end": 40,
+            "start": 33,
+            "text": "chopped",
+            "type": "FOOD_STATE"
+          },
+          {
+            "end": 47,
+            "start": 41,
+            "text": "onions",
+            "type": "FOOD"
+          },
+          {
+            "end": 56,
+            "start": 52,
+            "text": "cook",
+            "type": "ACTION_BY_CHEF"
+          },
+          {
+            "end": 70,
+            "start": 61,
+            "text": "5 minutes",
+            "type": "DURATION"
+          }
+        ],
+        "selected": [
+          "FOOD",
+          "DURATION",
+          "ACTION_BY_CHEF",
+          "ACTION_BY_CHEF_DISCONTINUOUS",
+          "ACTION_BY_FOOD",
+          "FOOD_STATE",
+          "TOOL_STATE"
+        ],
+        "start": 28
+      }
+    ],
+    "text": "Heat the oil in a large pan. Add chopped onions and cook for 5 minutes.",
+    "work": {
+      "forwards": 1,
+      "input_tokens": 344,
+      "padded_tokens": 408,
+      "pairs": 17,
+      "router_forwards": 1,
+      "selected": 17
+    }
+  },
+  "E5_tau_0.2": {
+    "sentences": [
+      {
+        "entities": [
+          {
+            "end": 4,
+            "start": 0,
+            "text": "Heat",
+            "type": "ACTION_BY_CHEF"
+          },
+          {
+            "end": 23,
+            "start": 18,
+            "text": "large",
+            "type": "TOOL_STATE"
+          },
+          {
+            "end": 27,
+            "start": 24,
+            "text": "pan",
+            "type": "TOOL"
+          }
+        ],
+        "selected": [
+          "TOOL",
+          "QUANTITY",
+          "ACTION_BY_CHEF",
+          "ACTION_BY_TOOL",
+          "TOOL_STATE"
+        ],
+        "start": 0
+      },
+      {
+        "entities": [
+          {
+            "end": 32,
+            "start": 29,
+            "text": "Add",
+            "type": "ACTION_BY_CHEF"
+          },
+          {
+            "end": 40,
+            "start": 33,
+            "text": "chopped",
+            "type": "FOOD_STATE"
+          },
+          {
+            "end": 47,
+            "start": 41,
+            "text": "onions",
+            "type": "FOOD"
+          },
+          {
+            "end": 56,
+            "start": 52,
+            "text": "cook",
+            "type": "ACTION_BY_CHEF"
+          },
+          {
+            "end": 70,
+            "start": 61,
+            "text": "5 minutes",
+            "type": "DURATION"
+          }
+        ],
+        "selected": [
+          "FOOD",
+          "DURATION",
+          "ACTION_BY_CHEF",
+          "FOOD_STATE"
+        ],
+        "start": 28
+      }
+    ],
+    "text": "Heat the oil in a large pan. Add chopped onions and cook for 5 minutes.",
+    "work": {
+      "forwards": 1,
+      "input_tokens": 177,
+      "padded_tokens": 198,
+      "pairs": 9,
+      "router_forwards": 1,
+      "selected": 9
+    }
+  },
+  "E5_tau_0.5": {
+    "sentences": [
+      {
+        "entities": [
+          {
+            "end": 4,
+            "start": 0,
+            "text": "Heat",
+            "type": "ACTION_BY_CHEF"
+          },
+          {
+            "end": 23,
+            "start": 18,
+            "text": "large",
+            "type": "TOOL_STATE"
+          },
+          {
+            "end": 27,
+            "start": 24,
+            "text": "pan",
+            "type": "TOOL"
+          }
+        ],
+        "selected": [
+          "TOOL",
+          "ACTION_BY_CHEF",
+          "TOOL_STATE"
+        ],
+        "start": 0
+      },
+      {
+        "entities": [
+          {
+            "end": 32,
+            "start": 29,
+            "text": "Add",
+            "type": "ACTION_BY_CHEF"
+          },
+          {
+            "end": 40,
+            "start": 33,
+            "text": "chopped",
+            "type": "FOOD_STATE"
+          },
+          {
+            "end": 47,
+            "start": 41,
+            "text": "onions",
+            "type": "FOOD"
+          },
+          {
+            "end": 56,
+            "start": 52,
+            "text": "cook",
+            "type": "ACTION_BY_CHEF"
+          },
+          {
+            "end": 70,
+            "start": 61,
+            "text": "5 minutes",
+            "type": "DURATION"
+          }
+        ],
+        "selected": [
+          "FOOD",
+          "DURATION",
+          "ACTION_BY_CHEF",
+          "FOOD_STATE"
+        ],
+        "start": 28
+      }
+    ],
+    "text": "Heat the oil in a large pan. Add chopped onions and cook for 5 minutes.",
+    "work": {
+      "forwards": 1,
+      "input_tokens": 136,
+      "padded_tokens": 147,
+      "pairs": 7,
+      "router_forwards": 1,
+      "selected": 7
+    }
+  }
+}

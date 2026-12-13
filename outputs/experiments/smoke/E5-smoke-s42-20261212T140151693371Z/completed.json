@@ -1,0 +1,13 @@
+{
+  "best_epoch": 1,
+  "checkpoint_replay": "passed",
+  "epochs": 1,
+  "experiment": "E5-smoke",
+  "optimizer_steps": 4,
+  "parameters": 4107530,
+  "run_id": "E5-smoke-s42-20261212T140151693371Z",
+  "seed": 42,
+  "test_access": "locked",
+  "val_objective": 0.9949207305908203,
+  "validation_logits_sha256": "4490081de8423c7069ab5cc672d2dd5bc93c1eef6ea0178150eb3bd624bbd4cf"
+}

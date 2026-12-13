@@ -1,0 +1,13 @@
+{
+  "errors": [],
+  "run_id": "efficiency-s42-20261212T150700257566Z",
+  "split": "val",
+  "test_access": "locked",
+  "timings": 2000,
+  "verified": {
+    "E1": "68ea3a32d41fd2b9a9f5ac843fe9fa59722ad6dda32b4ebd4e674040e5226389",
+    "E2": "6c889369328f194380b79df846d49d19c54cfee2ef7ddabe9937f4f10aa09f84",
+    "E5": "d1099898325504a4b8ef461ebaf46e71dda1442ee7e5606ef869ef17f5ead406",
+    "E6b": "e064bf59df131fcd51983dee8a802ffa868d94aa2a65cf9c12e9f53439bb24d5"
+  }
+}

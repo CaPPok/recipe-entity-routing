@@ -1,0 +1,2 @@
+epoch,train_loss,val_loss,train_seconds,steps,examples,first_grad_norm,peak_bytes
+1,0.9751055389642715,0.9949207305908203,1.4884465000068303,4,128,0.2702047526836395,105019904

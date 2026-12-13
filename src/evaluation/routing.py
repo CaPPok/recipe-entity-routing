@@ -26,4 +26,5 @@ def routing_metrics(gold, predictions):
             "macro_recall": sum(valid) / len(valid) if valid else None,
             "per_type": {t: {"recall": recalls[i], "support": support[i]} for i, t in enumerate(TYPE_NAMES)},
             "selected_per_sentence": sum(map(len, selected.values())) / len(gold) if gold else None,
+            "selected_per_recipe": sum(map(len, selected.values())) / len({k[0] for k in selected}) if gold else None,
             "skipped_entities": skipped, "empty_sentences": empty, "empty_queries": empty_queries}

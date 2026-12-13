@@ -1,0 +1,10 @@
+{
+  "mode": "paired",
+  "parent": "comparison-s42-20261212T140405900679Z",
+  "run_id": "comparison-s42-20261212T141034022676Z",
+  "seed": 42,
+  "split": "val",
+  "test_access": "locked",
+  "threshold": 0.1,
+  "timed_batches": 1800
+}

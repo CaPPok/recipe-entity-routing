@@ -1,0 +1,15 @@
+{
+  "counts": {
+    "different_routes_E5_E6b": 49,
+    "different_spans_E2_E5": 11,
+    "different_spans_E5_E6b": 0,
+    "disagreements_with_filtered_E2": 0,
+    "missing_predictions_vs_E2": 12,
+    "sentences": 554
+  },
+  "sha256": {
+    "predictions_primary_E2.jsonl": "239a2ef0fb39a3ce591e63c55dbb86c232a579358bd35b7c1054cf4c34864371",
+    "predictions_supplementary_E5.jsonl": "f37d2e4e7d293a9dd5cdce2f09f02209392c8c06c597a4e92763d6282d096df1",
+    "predictions_supplementary_E6b.jsonl": "b4984012614e9e59e1d327c092cdd39d10af1457366a6370fcd3c593da36fc55"
+  }
+}

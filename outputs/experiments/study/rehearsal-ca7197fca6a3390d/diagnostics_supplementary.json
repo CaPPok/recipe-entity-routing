@@ -1,0 +1,67 @@
+{
+  "false_negative_categories": {
+    "E1": {
+      "other_extractor_miss": 3,
+      "same_type_boundary_overlap": 2,
+      "wrong_type_same_span": 1
+    },
+    "E2": {
+      "same_type_boundary_overlap": 3,
+      "wrong_type_same_span": 1
+    },
+    "E3": {
+      "same_type_boundary_overlap": 3,
+      "wrong_type_same_span": 1
+    },
+    "E4": {
+      "same_type_boundary_overlap": 2,
+      "selector_skip": 2,
+      "wrong_type_same_span": 1
+    },
+    "E5": {
+      "same_type_boundary_overlap": 3,
+      "wrong_type_same_span": 1
+    },
+    "E6a": {
+      "same_type_boundary_overlap": 2,
+      "selector_skip": 2,
+      "wrong_type_same_span": 1
+    },
+    "E6b": {
+      "same_type_boundary_overlap": 3,
+      "wrong_type_same_span": 1
+    }
+  },
+  "paired_validation_bootstrap": {
+    "draws": 1000,
+    "micro_f1_delta_95_percentile": {
+      "E2-E1": [
+        -0.01942645698427381,
+        0.0565656565656566
+      ],
+      "E5-E1": [
+        -0.01942645698427381,
+        0.0565656565656566
+      ],
+      "E5-E2": [
+        0.0,
+        0.0
+      ],
+      "E5-E4": [
+        -0.01942645698427381,
+        0.019528619528619506
+      ],
+      "E5-E6a": [
+        -0.01942645698427381,
+        0.019528619528619506
+      ],
+      "E5-E6b": [
+        0.0,
+        0.0
+      ]
+    },
+    "recipes": 4,
+    "seed": 42,
+    "unit": "recipe"
+  }
+}

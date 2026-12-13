@@ -1,0 +1,20 @@
+case,validation_row,entity_type,gold,predicted,E2_exact,selected
+correct,0,ACTION_BY_CHEF,"((0, 5),)","((0, 5),)",True,True
+correct,0,FOOD,"((6, 16),)","((6, 16),)",True,True
+correct,3,FOOD_STATE,"((4, 7),)","((4, 7),)",True,True
+overlap_boundary,3,QUANTITY,"((49, 61),)","((50, 61),)",False,True
+false_positive,3,QUANTITY,,"((50, 61),)",,True
+correct,5,DURATION,"((18, 24),)","((18, 24),)",True,True
+correct,5,TOOL_STATE,"((8, 13),)","((8, 13),)",True,True
+multi_type,8,ACTION_BY_CHEF,"((0, 4),)","((0, 4),)",True,True
+correct,8,ACTION_BY_CHEF_DISCONTINUOUS,"((48, 60),)","((48, 60),)",True,True
+correct,8,TOOL,"((19, 26),)","((19, 26),)",True,True
+correct,12,QUANTITY,"((8, 9),)","((8, 9),)",True,True
+wrong_type,12,FOOD_STATE,"((10, 18),)","('FOOD', ((10, 18),))",False,True
+correct,46,ACTION_BY_FOOD,"((37, 43),)","((37, 43),)",True,True
+router_skip,105,DURATION,"((43, 48),)",,True,False
+correct,156,ACTION_BY_TOOL,"((60, 69),)","((60, 69),)",True,True
+router_skip,191,TOOL,"((23, 30),)",,True,False
+router_skip,221,FOOD_STATE,"((6, 10),)",,True,False
+router_skip,267,FOOD,"((47, 63),)",,True,False
+router_skip,439,QUANTITY,"((28, 32),)",,True,False

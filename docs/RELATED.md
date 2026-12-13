@@ -1,6 +1,6 @@
 # Related Work and Research Resources
 
-**Project:** Efficient Cooking Recipe Entity Extraction with Recall-Constrained Adaptive Routing  
+**Project** — Evaluating Adaptive Routing for Recipe Entity Extraction
 **Area:** Natural Language Processing · Recipe Understanding · Fine-Grained Token Classification  
 **Course:** CO3133 — Deep Learning and Applications
 
@@ -147,10 +147,13 @@ This document indexes the research papers, datasets, implementations, and projec
 
 ### Research questions
 
-- **RQ1 — Feasibility:** How many distinct entity types occur in each recipe sentence, and what fraction of type-specific model calls could potentially be avoided?
-- **RQ2 — Predictive quality:** Can a trained type router preserve entity-level F1 and rare-type recall compared with running the KA model on every entity type?
-- **RQ3 — Efficiency:** Does the proposed router reduce *measured end-to-end latency* and/or memory use relative to full KA prediction, after including the router's overhead?
-- **RQ4 — Fair comparison:** How does the routing system compare with a conventional **single-pass, joint-label NER baseline**, not only with the more expensive full-KA method?
+- **RQ1.** How accurately do the joint and type-specific models extract fine-grained entities?
+- **RQ2.** Given observed type sparsity, can a learned selector reduce queries while retaining extraction quality?
+- **RQ3.** What do positive weighting and the probability penalty change at comparable query budgets and recall?
+- **RQ4.** Do fewer queries reduce latency or GPU memory after including router overhead? Include the joint baseline.
+- **RQ5.** Which errors arise from routing, extraction and the limits of the data and representation?
+
+The [study protocol](protocol/study.md) maps these questions to the original hypotheses. [Li et al. (2025)](https://machinelearning.apple.com/research/leveraging-power) provide a related example of routing for entity linking. This study decides which type descriptions to process before span extraction.
 
 These are **project hypotheses**, not claims of results or established novelty. An improvement must be supported by reproducible experiments, ablations, and suitable baselines.
 

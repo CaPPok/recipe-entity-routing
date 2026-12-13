@@ -1,0 +1,4 @@
+split,ka_pairs,recipes,router_examples,sentences,windows,entities
+test,5540,100,554,554,554,
+train,16340,300,1634,1634,1634,6579
+val,5490,100,549,549,549,2182

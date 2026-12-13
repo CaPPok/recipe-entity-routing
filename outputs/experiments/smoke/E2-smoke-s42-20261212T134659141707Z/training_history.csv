@@ -1,0 +1,2 @@
+epoch,loss,examples,supervised_tokens,steps,first_grad_norm,val_precision,val_recall,val_f1,val_macro_f1,train_seconds,val_seconds,peak_bytes
+1,0.28325081729799856,1280,11779,80,28.67557716369629,,0.0,0.0,0.0,13.633867999997165,3.5591914000033285,2210029568

@@ -1,0 +1,76 @@
+{
+  "false_negative_categories": {
+    "E1": {
+      "other_extractor_miss": 94,
+      "same_type_boundary_overlap": 79,
+      "wrong_type_same_span": 73
+    },
+    "E2": {
+      "other_extractor_miss": 71,
+      "same_type_boundary_overlap": 79,
+      "wrong_type_same_span": 50
+    },
+    "E3": {
+      "other_extractor_miss": 70,
+      "same_type_boundary_overlap": 79,
+      "selector_skip": 3,
+      "wrong_type_same_span": 50
+    },
+    "E4": {
+      "other_extractor_miss": 49,
+      "same_type_boundary_overlap": 73,
+      "selector_skip": 86,
+      "wrong_type_same_span": 33
+    },
+    "E5": {
+      "other_extractor_miss": 66,
+      "same_type_boundary_overlap": 78,
+      "selector_skip": 22,
+      "wrong_type_same_span": 44
+    },
+    "E6a": {
+      "other_extractor_miss": 48,
+      "same_type_boundary_overlap": 73,
+      "selector_skip": 88,
+      "wrong_type_same_span": 33
+    },
+    "E6b": {
+      "other_extractor_miss": 66,
+      "same_type_boundary_overlap": 78,
+      "selector_skip": 20,
+      "wrong_type_same_span": 44
+    }
+  },
+  "paired_validation_bootstrap": {
+    "draws": 1000,
+    "micro_f1_delta_95_percentile": {
+      "E2-E1": [
+        0.0012840029886625778,
+        0.025171849219489166
+      ],
+      "E5-E1": [
+        -0.00011106887021122802,
+        0.023528634795303285
+      ],
+      "E5-E2": [
+        -0.003273888478262971,
+        0.00031472634488064117
+      ],
+      "E5-E4": [
+        -0.0003943061064091979,
+        0.006829017479761506
+      ],
+      "E5-E6a": [
+        -0.00019347150024691945,
+        0.007100066995461223
+      ],
+      "E5-E6b": [
+        -0.0012564637971830162,
+        0.0
+      ]
+    },
+    "recipes": 100,
+    "seed": 42,
+    "unit": "recipe"
+  }
+}

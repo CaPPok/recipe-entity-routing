@@ -1,0 +1,20 @@
+{
+  "E5_quality_pass": true,
+  "E5_speed_pass": false,
+  "grid_points": 87,
+  "live_points": 10,
+  "prediction_sha256": {
+    "E1": "68ea3a32d41fd2b9a9f5ac843fe9fa59722ad6dda32b4ebd4e674040e5226389",
+    "E2": "6c889369328f194380b79df846d49d19c54cfee2ef7ddabe9937f4f10aa09f84",
+    "E3": "6c889369328f194380b79df846d49d19c54cfee2ef7ddabe9937f4f10aa09f84",
+    "E4": "6c889369328f194380b79df846d49d19c54cfee2ef7ddabe9937f4f10aa09f84",
+    "E5": "6c889369328f194380b79df846d49d19c54cfee2ef7ddabe9937f4f10aa09f84",
+    "E6a": "6c889369328f194380b79df846d49d19c54cfee2ef7ddabe9937f4f10aa09f84",
+    "E6b": "6c889369328f194380b79df846d49d19c54cfee2ef7ddabe9937f4f10aa09f84"
+  },
+  "run_id": "comparison-s42-20261212T140405900679Z",
+  "seed": 42,
+  "split": "val",
+  "test_access": "locked",
+  "timed_batches": 4200
+}

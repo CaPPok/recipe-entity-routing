@@ -1,8 +1,8 @@
-# CO3133 · Recipe entity routing · Codex implementation plan
+# Evaluating Adaptive Routing for Recipe Entity Extraction
 
-**Working title** — Recall-Constrained Adaptive Entity-Type Routing for Efficient Cooking Recipe Information Extraction  
+**CO3133 implementation plan** · See the [current study protocol](docs/protocol/study.md) and [validation evidence](outputs/experiments/validation_seed42.md).
 **Planning snapshot** — 9 December 2026 · two members · due Sunday **13 December 2026**  
-**Status** — Proposal. No dataset audit, implementation, measured improvement or novelty claim is certified here.
+**Status** — Historical proposal. The hypotheses, tolerances and falsification criteria below remain the original plan. The current README supersedes proposed file names and commands.
 
 ## 1. Start here
 

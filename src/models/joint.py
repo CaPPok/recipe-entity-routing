@@ -1,4 +1,4 @@
-"""E1 uses pretrained BERT. Random weights are explicitly restricted to smoke runs."""
+"""Shared pretrained BERT factory for E1 and type-conditioned E2."""
 import hashlib
 from pathlib import Path
 
@@ -10,13 +10,21 @@ from src.data.io import TYPE_NAMES
 LABELS = ["O", *(f"{tag}-{name}" for name in TYPE_NAMES for tag in ("B", "I"))]
 
 
+def view_for(cfg):
+    return {"E1": "joint", "E2": "ka"}[cfg["experiment"].removesuffix("-smoke")]
+
+
+def labels_for(cfg):
+    return ["O", "B", "I"] if view_for(cfg) == "ka" else LABELS
+
+
 def sha256(path):
     with Path(path).open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def build_model(cfg):
-    labels = dict(enumerate(LABELS))
+    labels = dict(enumerate(labels_for(cfg)))
     if cfg["smoke"]:
         config = BertConfig(vocab_size=30522, hidden_size=768, num_hidden_layers=12,
                             intermediate_size=3072, num_attention_heads=12, id2label=labels,

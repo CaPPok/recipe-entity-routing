@@ -1,0 +1,101 @@
+\subsection{RQ1. Extraction and training variability}
+At seed 42 E1 recovered 1,936 of 2,182 gold entities with 252 false positives. E2 recovered 1,982 with 245 false positives. The gain of 1.30 micro-F1 points had a paired 95\% percentile interval of +0.13 to +2.52 points from 1,000 draws of whole validation recipes with replacement. Rare recall increased from 7 to 37 of 70. E1 trained for 515 updates and E2 for 5,110. These data cannot attribute the gain uniquely to type prompts.
+
+\begin{table}
+\caption{Validation percentages at seed 42, mean queries and type-presence recall. E3 uses nine types. Learned selectors use the supplementary threshold 0.10.}
+\centering
+\input{generated/quality.tex}
+\end{table}
+\begin{table}
+\caption{Fixed-point micro-F1 in percent, two-seed mean and sample SD in points, updates and selected epochs. E3 has no separate training.}
+\centering
+\input{generated/seeds.tex}
+\end{table}
+
+At seed 43 the E2 advantage narrowed to 0.53 points. Variation between training seeds and variation due to sampling recipes answer different questions. The paired bootstrap holds training fixed.
+
+\begin{figure}
+\centering\includegraphics[width=\linewidth]{../figures/learning.png}
+\caption{BERT learning curves and E5 training and validation objectives. Epochs contain different numbers of updates.}
+\end{figure}
+
+\subsection{RQ2. Query reduction and the original decision}
+Ten of 87 settings passed the cached quality screen. Live screening selected E3 at ten and every learned selector at zero threshold. No E5 setting met the joint speed and quality goal. Its fallback exactly reproduced E2's predictions. In three timing rounds with 100 timed batches and 20 warmups each, batch-1 medians were 35.61 ms for E1, 40.31 ms for E2 and 46.14 ms for E5. This supports H1 on this machine. Even E3 at ten, doing nearly identical work to E2, measured 44.10 ms. Small differences merit caution.
+
+In the supplementary interleaved comparison, E5 at 0.10 used 36.76\% fewer queries and lost 0.15 F1 points against E2. The paired recipe interval for this difference was $[-0.33,+0.03]$ points. Type recall was 98.60\% and pooled rare recall stayed at 37/70. The selector excluded 22 mentions, some of which E2 also missed. The net loss was ten true positives. Batch-1 latency increased by 13.58\%. The quality component of H2 held at this exploratory point and the required speed gain failed. At seed 43 the same threshold retained 98.60\% type recall with 5.82 queries and 89.74\% micro-F1.
+
+\begin{figure}
+\centering\includegraphics[width=\linewidth]{../figures/query_frontier.png}
+\caption{Seed-42 cached validation sweep, zoomed to 70--100\%. The dashed line marks the 98\% type recall floor. Full coordinates are in the sweep CSV.}
+\end{figure}
+
+\subsection{RQ3. Objective components}
+At 0.10, E5 recovered 37 rare entities against E6a's 26 while selecting 6.32 types compared with 3.75. E6b used 6.41 types and reached 89.81\% F1. Adding the penalty saved just 0.08 queries per sentence. Fixed cutoffs confound calibration and volume. We therefore impose a common budget and separately measure query requirements at specified recall floors.
+
+\begin{table}
+\caption{Seed 42, cached validation. First four metrics use five queries per sentence. Final three columns show queries, achieved recall and F1 at the 98\% floor. Rare recall pools 70 mentions.}
+\centering
+\input{generated/controls.tex}
+\end{table}
+
+With five queries E3 recovered no rare mentions. E5 recovered 31 versus 25 for E6a. The direction persisted at seed 43 with 32 versus 25. Weighting without a penalty also raised rare recall at seed 42 from 34.29\% (E4) to 42.86\% (E6b). Yet E5 lost micro-F1 relative to E6a at five queries on both seeds. At seven queries on seed 43 they tied on rare recall. This is qualified evidence for H3 at restricted budgets. Equal query counts need not imply equal runtime.
+
+At the 98\% floor E4 needed 5.10 queries, E5 needed 5.73 and E3 needed nine at seed 42. E5 and E6b had identical micro-F1 at this floor on both seeds. The penalty changed mean volume by less than 0.03 queries at that floor in each seed, with opposite directions. We find no consistent advantage of the cost term over weighting alone.
+
+\subsection{RQ4. Batched inference}
+\begin{figure}
+\centering\includegraphics[width=\linewidth]{../figures/profile.png}
+\caption{Synchronized stage diagnostics. Each bar adds individual stage medians. These differ from uninstrumented latency measurements.}
+\end{figure}
+We applied a common 640-pair limit and reversed order across two blocks per size. Each block included 20 warmups and 50 timed batches. E5 and E6b used 0.10. Counts include repeated inputs. Padded token totals include the non-padding tokens.
+
+\begin{table}
+\caption{Extended validation benchmark. Median and p95 in ms per batch. Memory is peak allocated MiB. Calls and thousands of padded tokens are totals over timed batches.}
+\centering
+\input{generated/efficiency.tex}
+\end{table}
+\begin{figure}
+\centering\includegraphics[width=\linewidth]{../figures/scaling.png}
+\caption{End-to-end latency and throughput by input batch size.}
+\end{figure}
+\begin{figure}
+\centering\includegraphics[width=\linewidth]{../figures/live_tradeoff.png}
+\caption{Validation quality at the fixed operating points against extended median latency. Quality uses a common validation pass and is not re-scored per timing batch.}
+\end{figure}
+
+\begin{table}
+\caption{Stage medians in ms. Tok is tokenization, Sel is selection and Pack forms extraction rows. Tensor includes collation, input transfer, prediction checks and returning tags. BIO includes merging.}
+\centering
+\input{generated/stages.tex}
+\end{table}
+
+We instrumented a separate pass with five warmups and 20 batches per setting. Each stage ends at a synchronization point. The GRU stage includes internal transfers. These diagnostics are separate from end-to-end timing.
+
+At batch 1, the instrumented E5 router and selection took 5.02 and 0.58 ms. BERT dominated at 40.31 ms versus 37.29 ms for E2. At batch 64, BERT took 163.74 ms for E5 versus 265.40 ms for E2. E5 spent 10.42 ms in the router. Array-based tensor packing and retaining host IDs reduced the measured E2 tensor stage at 64 from 35.24 to 26.48 ms and E5 from 24.74 to 17.97 ms. Small-batch effects varied. All four models reproduced their predictions. Timing differences cannot be attributed solely to packing.
+
+In the uninstrumented experiment, E5 was 9.80\% and 2.48\% slower than E2 by median at batches 1 and 8. It was 21.12\%, 28.65\% and 30.79\% faster at 16, 32 and 64. At 64, E5 processed 40,472 queries and 1,688,336 padded tokens versus E2's 64,000 and 2,680,320 over 100 timed batches. Each made exactly 100 BERT calls. Throughput rose from 190.4 to 279.0 sentences per second and peak allocation fell from 1,174.1 to 922.7 MiB. At batch 1, E5 instead used 4.09\% more peak memory. All sizes fit. E1 remained fastest. These larger-batch gains are supplementary evidence on this device. The original batch-1 target remains unmet.
+
+\subsection{RQ5. Capabilities and errors}
+E5 produced at least one exact hit for every type. Tool actions had only three references. The original offsets support structured extraction across a passage while the selector makes independent sentence decisions.
+
+For the author-written passage \emph{Heat the oil in a large pan. Add chopped onions and cook for 5 minutes.} the seed-42 E5 model selected ten then six types at 0.10. It returned the tool state large at $[18,23)$, tool pan at $[24,27)$, food state chopped at $[33,40)$, food onions at $[41,47)$ and duration at $[61,70)$, among other spans. At 0.50 it selected three then four types. These are model outputs on unlabeled input. They do not enter accuracy metrics.
+
+\begin{table}
+\caption{Seed-42 exact per-type F1 in percent and E5 false positives at 0.10. CHEF continuation denotes the separately labeled chef-action interval.}
+\centering
+\input{generated/types.tex}
+\end{table}
+\begin{table}
+\caption{Overlapping validation subsets. Gold counts all mentions in qualifying sentences. A dash denotes undefined F1 at zero support.}
+\centering
+\input{generated/hard.tex}
+\end{table}
+\begin{table}
+\caption{First qualifying validation errors at 0.10 in zero-based release order. One boundary disagreement can produce both a false negative and a false positive.}
+\centering
+\input{generated/errors.tex}
+\end{table}
+
+Of 210 E5 false negatives, 22 belonged to omitted types, 44 matched a predicted interval of another type, 78 had a same-type boundary overlap and 66 were other misses, in that order of precedence. The 67 sentences containing rare types contribute 322 mentions across all types. This subset differs from the 70 rare mentions alone. Only two sentences were empty and neither produced a false positive. No validation sentence entered the structural subset.
+
+For illustration we take the first qualifying row of each kind. Row 8 had seven correct spans with at least four distinct types, including a continuation of a chef action. Row 3's quantity prediction omitted one leading space included in the reference. In row 12 the system assigned food to the exact interval annotated as a food state. In row 105 it skipped the duration type entirely. The full extractor identified that duration correctly. The last case isolates an error introduced by routing.

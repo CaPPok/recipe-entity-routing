@@ -1,0 +1,18 @@
+demo: Heat the oil in a large pan. Add chopped onions and cook for 5 minutes.
+device: cuda
+experiment: analysis
+k: 9
+precision: bf16
+query_budgets:
+- 4
+- 5
+- 6
+- 7
+recall_floors:
+- 0.95
+- 0.98
+- 0.99
+seed: 42
+smoke: false
+split: val
+threshold: 0.1

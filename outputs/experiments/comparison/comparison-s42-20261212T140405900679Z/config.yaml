@@ -1,0 +1,75 @@
+backbone: google-bert/bert-base-uncased
+batch_size: 32
+benchmark:
+  batches:
+  - 1
+  - 8
+  max_pairs: 80
+  repetitions: 3
+  timed_batches: 100
+  warmup: 20
+clip: 1.0
+cost: 0.05
+device: cuda
+dropout: 0.1
+embedding: 128
+epochs: 15
+experiment: comparison
+hidden: 128
+k:
+- 1
+- 3
+- 5
+- 7
+- 8
+- 9
+- 10
+lr: 0.001
+max_f1_drop: 0.01
+max_rare_drop: 0.03
+min_presence_recall: 0.98
+min_rare_support: 30
+patience: 3
+precision: bf16
+release_id: 0c1f18acee6a7e6b43e8
+revision: 86b5e0934494bd15c9632b12f734a8a67f723594
+seed: 42
+smoke: false
+target_latency_reduction: 0.1
+thresholds:
+- 0.0
+- 0.05
+- 0.1
+- 0.15
+- 0.2
+- 0.25
+- 0.3
+- 0.35
+- 0.4
+- 0.45
+- 0.5
+- 0.55
+- 0.6
+- 0.65
+- 0.7
+- 0.75
+- 0.8
+- 0.85
+- 0.9
+- 0.95
+variants:
+  E4:
+    penalize: false
+    weighted: false
+  E5:
+    penalize: true
+    weighted: true
+  E6a:
+    penalize: true
+    weighted: false
+  E6b:
+    penalize: false
+    weighted: true
+warmup: 0.1
+weight_decay: 0.01
+weights_sha256: 68d45e234eb4a928074dfd868cead0219ab85354cc53d20e772753c6bb9169d3

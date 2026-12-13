@@ -1,5 +1,7 @@
 # Member A → B data contract
 
+**Evaluating Adaptive Routing for Recipe Entity Extraction**
+
 Data schema version 1.0. Read the release and split digests from `data/processed/latest.json` and the selected manifest. Configuration and tokenizer versions are recorded in the manifest. `configs/types.json` fixes class order and the project-authored KA definitions. The KA baseline is a type-specific reimplementation of Ibrahim et al. Frame any architecture, data, context-format or protocol deviations explicitly.
 
 The Python 3.14 environment uses release `0c1f18acee6a7e6b43e8`. Its six shard hashes match reference `65b0423badca8d5162a2`. A change in the runtime library `tokenizers` requires a separate encode and verification, even if the pinned vocabulary and prompts stay identical. See [B0 acceptance](b0_acceptance.md).

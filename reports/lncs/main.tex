@@ -1,0 +1,87 @@
+% Build from reports/lncs with the official Springer class and bibliography style.
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,graphicx,url}
+\begin{document}
+\title{Evaluating Adaptive Routing for Recipe Entity Extraction}
+\titlerunning{Adaptive Routing for Recipe Entity Extraction}
+\author{Member A \and Member B}
+\authorrunning{CO3133 project team}
+\institute{CO3133 --- Deep Learning and Applications}
+\maketitle
+\begin{abstract}
+A recipe instruction mentions 2.90 of ten possible entity types on average in our training set. Can an inexpensive selector exploit this sparsity before a definition-conditioned BERT tagger runs? We train a bidirectional recurrent router with class weighting and a differentiable selection penalty. On 100 held-out ReciFineGold recipes, full knowledge augmentation reached 90.79\% exact micro-F1 against 89.52\% for joint tagging. The primary selection rule fell back to querying all ten types and failed its latency target. At a separately registered threshold the router retained 98.88\% of positive sentence--type pairs, cut queries by 39.53\% and scored 90.63\% micro-F1. Median single-sentence latency increased by 9.76\% on an RTX 5050 Laptop GPU. Full augmentation already processed ten queries in one encoder call. In a separate validation study, routing reduced median latency by 30.79\% at batch 64. Its practical value depends on batch size, and the benefit of the selection penalty was limited.
+\keywords{Recipe understanding \and Entity extraction \and Adaptive routing}
+\end{abstract}
+
+\section{Introduction and contributions}
+A search system may need the ingredient, utensil and duration in the same instruction. A usable result identifies the exact characters that refer to each item. A definition-conditioned tagger can specialize its decision to one requested type, at the cost of encoding each instruction repeatedly. This raises a practical question. Can we decide which definitions to ask about before running the expensive tagger?
+
+We contribute a trained ten-output selector with a positive-weighted presence loss, a differentiable cost term and a constrained validation rule. We test it with a frozen extractor, a frequency control, component removals, equal-query controls and measurements from raw sentences to spans. Our hypotheses are that full KA imposes overhead over joint tagging (H1), routing preserves useful quality while reducing latency (H2), and weighting protects rare entities under a cost penalty at comparable cost (H3).
+
+We ask how accurately the models extract typed spans (RQ1), how many queries learned selection can save (RQ2), how the two objective components affect that trade-off (RQ3), whether fewer queries produce measurable GPU benefits (RQ4), and which mistakes remain (RQ5).
+
+\section{Related work}
+English Recipe Flow Graph annotations connect procedural entities to a broader graph task~\cite{yamakata-etal-2020-english}. ReciFine provides a fine-grained annotation resource for recipe generation~\cite{ibrahim-etal-2026-recifine}. Ingredient phrase tagging~\cite{goel} has a different input distribution from procedural sentences, where actions, states and durations often occur together.
+
+Our full KA reference follows the idea of pairing instructions with entity descriptions~\cite{ka}. We use the public base BERT encoder~\cite{bert}, our project's fixed prompts and its recipe partition. We do not interpret scores on other partitions or label sets as head-to-head baselines. Adaptive routing also appears in entity linking, where a pipeline can allocate additional reasoning selectively~\cite{arter}. Here the routing unit is a sentence--type pair and an excluded query can remove multiple valid mentions.
+
+\section{Proposed method}
+\begin{figure}
+\centering\includegraphics[width=\linewidth]{../figures/architecture.png}
+\caption{Inference paths. E3 substitutes a training-frequency list for the learned selector. All KA paths share one fitted extractor.}
+\label{fig:model}
+\end{figure}
+
+\subsection{Extraction and selection}
+For each sentence the joint baseline (E1) predicts one of 21 BIO labels per text token. Full KA (E2) instead pairs the same text with each type description and predicts one of three labels per token. Absent types provide negative examples. We minimize summed token cross-entropy divided by the number of supervised tokens per update. The best E2 checkpoint is frozen for every routed comparison within a seed. E1 has 108,907,797 parameters and E2 has 108,893,955. Each learned selector adds 4,107,530 parameters, bringing the full routed pipeline to 113,001,485.
+
+The selector embeds wordpieces in 128 dimensions and feeds one bidirectional GRU with 128 hidden units per direction. We mean-pool owned text states across windows, excluding special and padding tokens, apply dropout of 0.1 and project to ten logits. Selection occurs once per sentence. This lets the selector skip expensive pairs before constructing the extractor batch.
+
+\subsection{Learning objective}
+Let $z_{ij}$ be the logit for sentence $i$ and type $j$, $p_{ij}=\sigma(z_{ij})$, $y_{ij}$ the presence bit, $M_{ij}$ its supervision mask and $K=10$. For $N$ sentences with supervision and $\mathrm{sp}(x)=\log(1+\exp(x))$ we minimize
+\begin{align}
+L_p &= \frac{\sum_{i,j}M_{ij}\left[w_j y_{ij}\mathrm{sp}(-z_{ij})+(1-y_{ij})\mathrm{sp}(z_{ij})\right]}{\sum_{i,j}M_{ij}},\\
+L_r &= L_p+\frac{\lambda}{NK}\sum_{i,j}p_{ij}.
+\end{align}
+For weighted models $w_j$ is the training ratio of negative to positive sentences clipped to $[1,20]$. The mean probability is a smooth proxy for selection volume. It does not model elapsed time. E4 uses unit weights and zero penalty. E5 enables weighting and $\lambda=0.05$. E6a removes weighting and E6b removes the penalty. The extractor and selector train independently. Neither hard selection nor NER loss supplies gradients to the selector.
+
+At inference we retain every type with $p_{ij}\geq\tau$. An empty selection falls back to the highest score with the lowest index breaking ties. E3 takes the global $k$ most frequent types by training sentence presence. For every model we decode only owned text tokens, repair an orphan I as B, preserve distinct overlapping types and deduplicate identical typed intervals. We return half-open offsets into the original text.
+
+\section{Experimental setup}
+\input{dataset_and_preprocessing}
+
+\subsection{Optimization and measurement}
+We initialized E1 and E2 separately from the same pinned general BERT-base-uncased weights. AdamW used an initial learning rate of $2\cdot10^{-5}$ for BERT and $10^{-3}$ for selectors, 10\% warmup, linear decay, weight decay 0.01 and gradient clipping at 1.0. The BERT update contains 16 examples, with two microbatches of eight for E1. The selector batch is 32. We use BF16 autocast for BERT and FP32 for routers. We select the earliest highest exact validation micro-F1 for BERT within five epochs (patience two) and earliest minimum validation objective for each selector within 15 epochs (patience three). A common epoch cap allows more KA updates. It does not equalize optimization work.
+
+An entity must match the recipe, sentence, type and ordered character segments exactly. Micro-F1 pools counts across all types. Macro-F1 averages supported classes. Presence recall counts one positive per sentence and type. Rare recall pools mentions of the three least frequent training types (chef-action continuations, food actions and tool actions). Overlapping subsets include sentences longer than 17 text subwords, those with at least four types, those containing a rare label and those combining actions with food or tool states. A subset score covers every mention in its sentences.
+
+\paragraph{Original decision rule.}
+For seed 42, global thresholds range from 0 to 0.95 by 0.05. E3 uses $k$ in $\{1,3,5,7,8,9,10\}$. The gates require 98\% type recall, at most one absolute micro-F1 point lost against E2, and at most three rare recall points lost when support reaches 30. The target is a 10\% reduction in median batch-1 latency. We screen cached E2 spans, rerun quality-feasible points live, then choose the fastest qualifying point with F1 and query count as tie breakers. If none qualifies, we take the highest feasible F1 with latency as tie breaker.
+
+\paragraph{Supplementary analyses.}
+After the original validation study we examined the highest shared quality-feasible threshold for E5 and E6b (0.10), E3 at nine types, and replicated these fixed choices on seed 43. We also ranked labels per sentence at equal budgets and chose the highest validation cutoff reaching a specified recall floor. These are descriptive cached controls. They neither redefine success nor tune on test. We separately profiled stages and enlarged the encoder capacity per batch to 640 pairs for all methods. We measured on one RTX 5050 Laptop GPU. We synchronize CUDA immediately before and after each timed batch and exclude model loading and disk I/O.
+
+\paragraph{Held-out protocol.}
+We froze the release, split, six seed-42 checkpoints, frequency ranking, decoding, scorer, operating points and benchmark before reading test labels. Seed 43 was confined to validation. Before test access, Member B authorized one run and waived the planned two separate sign-offs. We recorded this deviation and the corresponding authorization code changes. Independent approval by Member A was not recorded. The scientific settings stayed fixed.
+
+We scored every held-out sentence at all 12 registered points. We retained the original 80-pair cap and measured batches of one and eight in three rounds, reversing method order in the middle round. Each round used 20 warmups and 100 measured batches per point and size. Timings include text preparation, transfers, routing where applicable, BERT, decoding and merging. Quality uses all sentences exactly once per point. Timing cycles through the input order as needed. Paired 95\% percentile intervals resample entire recipes 1,000 times with the trained models held fixed.
+
+\section{Results and analysis}
+\input{results}
+\input{heldout}
+\section{Limitations}
+We trained on 300 English recipes. Some labels were extremely sparse. Ambiguous boundaries and overlapping annotations can exceed the capacity of a BIO sequence. We scored the original spans, including those that were unrepresentable. Silver overlap and ERFG reuse conditions limited additional supervision.
+
+The router and extractor separately encode the text. The router receives no feedback about extractor errors. Skipped types cannot be recovered. The system predicts spans without cross-sentence reasoning, coreference or relations.
+
+A fixed threshold mixes calibration with query volume. We tested one nonzero penalty and two validation seeds. The extractors received different numbers of updates. Held-out estimates cover one seed and one corpus. We measured a single GPU without per-batch telemetry, limiting hardware and domain generalization.
+
+\section{Conclusion}
+Full KA recovered more rare mentions than joint tagging on held-out English recipes. Its batch-one median was higher on our device, consistent with H1. The original routing rule preserved quality by selecting every type and failed H2's speed objective. At a supplementary threshold, E5 saved 2,190 of 5,540 queries while losing nine true positives. The latency benefit at larger validation batches did not extend to either tested held-out batch size. Validation controls provided partial support for H3 at restricted budgets. The extra cost penalty had little consistent effect. A future study could share encoder states, calibrate the selector and measure device conditions under randomized timing blocks on a fresh split.
+\paragraph{AI assistance and reuse.}
+OpenAI Codex assisted with programming, experiment orchestration, analysis, figures and manuscript drafting. Local supervised models produced the predictions. The task formulation, BERT weights, datasets and related methods are attributed above. Author verification and approval remain pending.
+
+\bibliographystyle{splncs04}
+\bibliography{dataset_sources,research}
+\end{document}

@@ -1,4 +1,4 @@
-"""Train joint BIO, select on validation and verify the saved model."""
+"""Train joint or type-specific BIO, select on validation and verify the saved model."""
 import math
 import random
 import time
@@ -14,7 +14,7 @@ from src.data.io import IGNORE, config, read_json, value_hash, write_csv, write_
 from src.data.release import make_loader
 from src.evaluation.validation import validate
 from src.inference.joint import model_inputs
-from src.models.joint import build_model
+from src.models.joint import build_model, view_for
 from src.training.runtime import (load_checkpoint, load_data, restore_best, save_checkpoint,
                                   setup, source_hashes, start_run, verify_run)
 
@@ -85,7 +85,7 @@ def train(config_path, seed=None, smoke=False, resume=None):
         cfg["seed"] = seed
     cfg["smoke"] = smoke
     if smoke:
-        cfg.update(epochs=1, experiment="E1-smoke")
+        cfg.update(epochs=1, experiment=cfg["experiment"] + "-smoke")
     if resume:
         cfg = config(resume / "config.yaml")
         if (resume / "completed.json").exists():
@@ -101,7 +101,7 @@ def train(config_path, seed=None, smoke=False, resume=None):
     run = resume or start_run(cfg, release, bins, init)
     if resume and meta["model"] != init:
         raise ValueError("Base weights changed")
-    loader = make_loader(release, "train", "joint", cfg["batch_size"], cfg["seed"])
+    loader = make_loader(release, "train", view_for(cfg), cfg["batch_size"], cfg["seed"])
     if cfg["smoke"]:
         rng = random.Random(cfg["seed"])
         loader.dataset.index = rng.sample(loader.dataset.index, min(128, len(loader.dataset.index)))

@@ -1,0 +1,20 @@
+{
+  "analysis": {
+    "42": "analysis-s42-20261212T151302629938Z",
+    "43": "analysis-s43-20261212T151341462683Z"
+  },
+  "completed_sha256": {
+    "analysis-s42-20261212T151302629938Z": "3dca3dc617ed776dc6ed5e6ae97039a472f3c8d0b2f6fb12b34b3129768f8f4e",
+    "analysis-s43-20261212T151341462683Z": "17e624a7ad299f5ddda3c4348fe9040a811dcd2591ec7cf818089e3ad622a9bd",
+    "efficiency-s42-20261212T150700257566Z": "6d229f802812444ffacb7d47f613ec676659b4955075c233f51b690f61581567"
+  },
+  "efficiency": "efficiency-s42-20261212T150700257566Z",
+  "paired": "comparison-s42-20261212T141034022676Z",
+  "primary": "comparison-s42-20261212T140405900679Z",
+  "release": {
+    "manifest_sha256": "cf02a684c12c9e2a82bb072d49f919664eb9af0bb5944311ba1d701eef4c1521",
+    "release_id": "0c1f18acee6a7e6b43e8"
+  },
+  "split": "val",
+  "study_sha256": "4d32b65ac4254d87219e7148f38e5eb99d2ef153faee5f612d5a426666900e76"
+}

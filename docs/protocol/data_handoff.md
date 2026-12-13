@@ -1,5 +1,7 @@
 # Bàn giao dữ liệu, EDA và tiền xử lý
 
+**Evaluating Adaptive Routing for Recipe Entity Extraction**
+
 Ngày 10/12/2026. B đã kiểm tra release `0c1f18acee6a7e6b43e8` trên Python 3.14.6. Sáu shard trùng từng byte với bản tham chiếu `65b0423badca8d5162a2` của A. [Biên bản B0](b0_acceptance.md). Xem [manifest cục bộ](../../data/processed/0c1f18acee6a7e6b43e8/manifest.json), [hợp đồng dữ liệu](data_contract.md) và [lệnh tái lập](../../README.md#7-running-the-project).
 
 | Khóa | Giá trị |

@@ -1,4 +1,4 @@
-"""Member B joint baseline. Smoke mode is always isolated from E1."""
+"""Train E1 or E2. Smoke runs are kept separate."""
 import argparse
 from pathlib import Path
 

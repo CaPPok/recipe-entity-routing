@@ -1,0 +1,183 @@
+{
+  "epoch": 5,
+  "metrics": {
+    "macro_f1": 0.6707896949203784,
+    "macro_types": 10,
+    "micro": {
+      "f1": 0.8931419457735247,
+      "fn": 222,
+      "fp": 247,
+      "precision": 0.8880833710919801,
+      "recall": 0.8982584784601283,
+      "support": 2182,
+      "tp": 1960
+    },
+    "per_type": {
+      "ACTION_BY_CHEF": {
+        "f1": 0.9648093841642229,
+        "fn": 15,
+        "fp": 33,
+        "precision": 0.9522431259044862,
+        "recall": 0.9777117384843982,
+        "support": 673,
+        "tp": 658
+      },
+      "ACTION_BY_CHEF_DISCONTINUOUS": {
+        "f1": 0.43333333333333335,
+        "fn": 20,
+        "fp": 14,
+        "precision": 0.48148148148148145,
+        "recall": 0.3939393939393939,
+        "support": 33,
+        "tp": 13
+      },
+      "ACTION_BY_FOOD": {
+        "f1": 0.2127659574468085,
+        "fn": 29,
+        "fp": 8,
+        "precision": 0.38461538461538464,
+        "recall": 0.14705882352941177,
+        "support": 34,
+        "tp": 5
+      },
+      "ACTION_BY_TOOL": {
+        "f1": 0.0,
+        "fn": 3,
+        "fp": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 3,
+        "tp": 0
+      },
+      "DURATION": {
+        "f1": 0.9342560553633218,
+        "fn": 10,
+        "fp": 9,
+        "precision": 0.9375,
+        "recall": 0.9310344827586207,
+        "support": 145,
+        "tp": 135
+      },
+      "FOOD": {
+        "f1": 0.9307065217391305,
+        "fn": 44,
+        "fp": 58,
+        "precision": 0.9219380888290714,
+        "recall": 0.9396433470507545,
+        "support": 729,
+        "tp": 685
+      },
+      "FOOD_STATE": {
+        "f1": 0.729064039408867,
+        "fn": 45,
+        "fp": 65,
+        "precision": 0.6948356807511737,
+        "recall": 0.7668393782383419,
+        "support": 193,
+        "tp": 148
+      },
+      "QUANTITY": {
+        "f1": 0.7647058823529411,
+        "fn": 25,
+        "fp": 15,
+        "precision": 0.8125,
+        "recall": 0.7222222222222222,
+        "support": 90,
+        "tp": 65
+      },
+      "TOOL": {
+        "f1": 0.8868501529051988,
+        "fn": 16,
+        "fp": 21,
+        "precision": 0.8734939759036144,
+        "recall": 0.9006211180124224,
+        "support": 161,
+        "tp": 145
+      },
+      "TOOL_STATE": {
+        "f1": 0.8514056224899599,
+        "fn": 15,
+        "fp": 22,
+        "precision": 0.828125,
+        "recall": 0.8760330578512396,
+        "support": 121,
+        "tp": 106
+      }
+    },
+    "rare_entities": {
+      "f1": 0.32142857142857145,
+      "fn": 52,
+      "fp": 24,
+      "precision": 0.42857142857142855,
+      "recall": 0.2571428571428571,
+      "support": 70,
+      "tp": 18
+    },
+    "recipes": 100,
+    "sentences": 549,
+    "subsets": {
+      "empty": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 2,
+        "support": 0,
+        "tp": 0
+      },
+      "long": {
+        "f1": 0.8892005610098177,
+        "fn": 37,
+        "fp": 42,
+        "precision": 0.883008356545961,
+        "recall": 0.8954802259887006,
+        "sentences": 45,
+        "support": 354,
+        "tp": 317
+      },
+      "many_types": {
+        "f1": 0.8586052463211772,
+        "fn": 105,
+        "fp": 116,
+        "precision": 0.8526048284625158,
+        "recall": 0.8646907216494846,
+        "sentences": 127,
+        "support": 776,
+        "tp": 671
+      },
+      "mixed": {
+        "f1": 0.8792354474370113,
+        "fn": 135,
+        "fp": 143,
+        "precision": 0.8761904761904762,
+        "recall": 0.8823016564952049,
+        "sentences": 232,
+        "support": 1147,
+        "tp": 1012
+      },
+      "rare_present": {
+        "f1": 0.7701863354037267,
+        "fn": 74,
+        "fp": 74,
+        "precision": 0.7701863354037267,
+        "recall": 0.7701863354037267,
+        "sentences": 67,
+        "support": 322,
+        "tp": 248
+      },
+      "structural": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      }
+    }
+  },
+  "prediction_sha256": "b657c4cd6fb1ef4c3e10b7fa1c65c0b95190f00fbd04a176519c359283d00198",
+  "run_id": "E1-s43-20261212T150102550049Z"
+}

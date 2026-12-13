@@ -1,0 +1,21 @@
+{
+  "best_epoch": 3,
+  "checkpoint_replay": "identical",
+  "epochs": 5,
+  "experiment": "E1",
+  "optimizer_steps": 515,
+  "parameters": 108907797,
+  "run_id": "E1-s42-20261210T132315077429Z",
+  "seed": 42,
+  "test_access": "locked",
+  "val": {
+    "f1": 0.8860411899313501,
+    "fn": 246,
+    "fp": 252,
+    "precision": 0.8848263254113345,
+    "recall": 0.8872593950504125,
+    "support": 2182,
+    "tp": 1936
+  },
+  "val_macro_f1": 0.6320378096102758
+}

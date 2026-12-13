@@ -1,0 +1,13 @@
+{
+  "best_epoch": 5,
+  "checkpoint_replay": "passed",
+  "epochs": 8,
+  "experiment": "E6b",
+  "optimizer_steps": 416,
+  "parameters": 4107530,
+  "run_id": "E6b-s43-20261212T150610911006Z",
+  "seed": 43,
+  "test_access": "locked",
+  "val_objective": 0.4884249269962311,
+  "validation_logits_sha256": "fe235d2d2bbacf3ed47202b171971c9352d23d53d2174cce6428a00bf2a4bfa5"
+}

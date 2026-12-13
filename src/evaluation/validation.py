@@ -2,10 +2,11 @@
 from src.data.release import make_loader
 from src.evaluation.exact_span import score
 from src.inference.joint import predict_batches
+from src.models.joint import view_for
 
 
 def validate(model, cfg, release, bins):
-    loader = make_loader(release, "val", "joint", batch_size=cfg["eval_batch_size"])
+    loader = make_loader(release, "val", view_for(cfg), batch_size=cfg["eval_batch_size"])
     predictions = predict_batches(model, loader, cfg)
     lengths = {(row["recipe_id"], row["sentence_id"]): sum(sum(w["owned"]) for w in row["windows"])
                for row in loader.dataset.rows}

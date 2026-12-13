@@ -1,0 +1,42 @@
+\subsection{Held-out evaluation on 100 unseen recipes}
+
+The test set contained 554 sentences and 2,201 gold mentions. We retained the original all-type fallback as the primary result. The second table reports the five supplementary settings fixed on validation. Both use the same seed-42 E1 and E2 references.
+
+\begin{table}
+\caption{Primary test results. E3 uses ten types and learned routers use threshold zero. Exact micro-F1, macro-F1, pooled rare recall and type recall are percentages. Types is the mean query count per sentence. B1 and B8 are median milliseconds per batch.}
+\centering
+\input{generated/heldout_primary.tex}
+\end{table}
+
+\paragraph{What full KA gained.}
+E2 recovered 2,011 mentions with 218 false positives. E1 recovered 1,973 with 234 false positives. E2 gained 1.27 micro-F1 points with a paired recipe interval of $[+0.23,+2.31]$. Of the 38 additional true positives in aggregate, 33 came from the three rare classes (35 versus 2 of 70). The joint model used fewer training updates. This comparison measures the fitted pipelines and cannot isolate the causal effect of prompts.
+
+\paragraph{What the primary router gained.}
+All five primary selectors reproduced E2's spans exactly. They each retained 5,540 queries. Median single-sentence latency was 36.90 ms for E1, 39.64 ms for E2 and 47.51 ms for E5. The E5 fallback raised latency by 19.87\%. The original 10\% reduction target failed.
+
+\begin{table}
+\caption{Supplementary test results using the same columns. E3 uses nine types and the learned routers use threshold 0.10. These settings were registered separately from the primary decision.}
+\centering
+\input{generated/heldout_supplementary.tex}
+\end{table}
+
+\paragraph{Selective inference.}
+E5 used 3,350 queries, a 39.53\% reduction from E2. It retained 1,585 of 1,603 positive sentence--type pairs and recovered 34 of 70 rare mentions. The loss of 0.16 micro-F1 points had a paired interval of $[-0.37,+0.01]$. The observed quality differences stayed within the validation tolerances. An interval containing zero does not establish equivalence. E3 at nine types lost no true positives and removed one false positive. Its small change in F1 required keeping nine queries on every sentence.
+
+\begin{figure}
+\centering\includegraphics[width=\linewidth]{../figures/heldout_intervals.png}
+\caption{Held-out paired micro-F1 differences and 95\% recipe bootstrap intervals. E2 and E1 are the shared baselines. All router contrasts here use threshold 0.10. Intervals are descriptive and unadjusted for multiple comparisons.}
+\end{figure}
+
+\paragraph{Learning objectives.}
+At the common threshold, E4 and E6a selected fewer than four types on average but missed the 98\% type-recall floor. E5 recovered 34 rare mentions versus 23 for E6a while spending 6.05 versus 3.71 queries. The fixed-threshold comparison confounds weighting with coverage. E5 and E6b chose different label sets on 49 sentences but returned identical spans on all 554. The penalty saved 50 queries relative to E6b's 3,400. This finding gives little evidence of an additional extraction benefit.
+
+\paragraph{Error propagation.}
+Of 199 missed E5 mentions at 0.10, the selector excluded 19. Another 41 had a wrong type at the same interval, 68 had an overlapping same-type prediction and 71 were other misses. Filtering saved E2 spans to the selected labels exactly reproduced E5 on every sentence. The filter removed 12 predictions on 11 sentences, including nine correct spans and three false positives. The remaining ten excluded mentions were already missed by E2.
+
+Chef actions reached 97.18\% F1 and food mentions 93.30\% under selective E5. Food states reached 77.63\% and chef-action continuations 47.46\%. The only tool action was missed even by E2. On the 68 sentences containing rare types, E5 scored 79.65\% across all 336 mentions. The small support for individual actions limits interpretation of the macro score.
+
+\paragraph{Runtime and uncertainty.}
+At batch one, selective E5 took 43.50 ms against E2's 39.64 ms, a 9.76\% increase. At batch eight, E5 processed 477,167 padded tokens against 794,400 over 300 timed batches. Both made 300 BERT calls. The median rose from 48.79 to 49.26 ms and p95 from 67.13 to 70.02 ms, while aggregate throughput increased from 167.45 to 181.18 sentences per second. Throughput depends on total elapsed time, so it need not track the median.
+
+Batch-one medians varied from 11.23 to 44.50 ms for E2 and 12.16 to 48.34 ms for selective E5 across rounds. Each round used a different input slice and method order alternated. Primary E6b took only 33.91 ms at batch eight despite retaining the full workload. We kept all measurements. The logs cannot isolate device, runtime and input effects.

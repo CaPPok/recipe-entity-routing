@@ -16,4 +16,12 @@ __pycache__/
 /outputs/predictions/*.jsonl
 /outputs/experiments/**/predictions*.jsonl
 
-docs/
+docs/*
+!docs/protocol/
+!docs/RELATED.md
+reports/lncs/*.aux
+reports/lncs/*.log
+reports/lncs/*.out
+reports/lncs/*.blg
+reports/lncs/*.bbl
+outputs/heldout/

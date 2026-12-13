@@ -1,0 +1,21 @@
+{
+  "best_epoch": 1,
+  "checkpoint_replay": "identical",
+  "epochs": 1,
+  "experiment": "E2-smoke",
+  "optimizer_steps": 80,
+  "parameters": 108893955,
+  "run_id": "E2-smoke-s42-20261212T134659141707Z",
+  "seed": 42,
+  "test_access": "locked",
+  "val": {
+    "f1": 0.0,
+    "fn": 2182,
+    "fp": 0,
+    "precision": null,
+    "recall": 0.0,
+    "support": 2182,
+    "tp": 0
+  },
+  "val_macro_f1": 0.0
+}

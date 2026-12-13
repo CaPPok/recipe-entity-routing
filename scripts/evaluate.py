@@ -1,4 +1,4 @@
-"""Reload an E1 checkpoint and verify the entire validation prediction stream."""
+"""Reload E1 or E2 and verify the entire validation prediction stream."""
 import argparse
 import json
 from pathlib import Path

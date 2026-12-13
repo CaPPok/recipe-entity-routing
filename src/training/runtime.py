@@ -14,7 +14,7 @@ from transformers import BertConfig, BertForTokenClassification
 
 from src.data.io import ROOT, config, file_hash, read_json, write_json
 from src.data.release import PROCESSED, DataRelease
-from src.models.joint import LABELS, sha256
+from src.models.joint import labels_for, sha256
 
 
 def setup(cfg):
@@ -58,7 +58,11 @@ def source_hashes():
 
 def start_run(cfg, release, bins, init):
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
-    kind = "smoke" if cfg["smoke"] else "baselines"
+    kind = {"E4": "proposed", "E5": "proposed", "E6a": "ablations",
+            "efficiency": "study", "analysis": "study",
+            "E6b": "ablations", "comparison": "comparison"}.get(cfg["experiment"], "baselines")
+    if cfg["smoke"]:
+        kind = "smoke"
     run = ROOT / "outputs/experiments" / kind / f"{cfg['experiment']}-s{cfg['seed']}-{stamp}"
     run.mkdir(parents=True)
     (run / "config.yaml").write_text(yaml.safe_dump(cfg), encoding="utf-8")
@@ -112,7 +116,7 @@ def restore_best(run):
     verify_run(run, cfg, release, bins)
     state = load_checkpoint(run, "best_model.pt")
     architecture = BertConfig.from_dict(state["architecture"])
-    if [architecture.id2label[i] for i in range(len(LABELS))] != LABELS:
+    if [architecture.id2label[i] for i in range(architecture.num_labels)] != labels_for(cfg):
         raise ValueError("Checkpoint label order mismatch")
     model = BertForTokenClassification(architecture)
     model.load_state_dict(state["model"])

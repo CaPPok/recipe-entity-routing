@@ -1,0 +1,13 @@
+{
+  "best_epoch": 10,
+  "checkpoint_replay": "passed",
+  "epochs": 13,
+  "experiment": "E4",
+  "optimizer_steps": 676,
+  "parameters": 4107530,
+  "run_id": "E4-s42-20261212T140211812390Z",
+  "seed": 42,
+  "test_access": "locked",
+  "val_objective": 0.18013253808021545,
+  "validation_logits_sha256": "2d5ec3dda4da5d70bac455bf992be73754dd012b66aaac38816411632b2c7af2"
+}

@@ -1,0 +1,66 @@
+--- a/src/evaluation/campaign.py
++++ b/src/evaluation/campaign.py
+@@ -19,6 +19,8 @@
+ 
+ LOCK = ROOT / "configs/test_lock.json"
+ REVIEWS = ROOT / "configs/test_reviews.json"
++AMENDMENT = ROOT / "configs/test_authorization.json"
++DECEMBER_LOCK = "ca7197fca6a3390df89fbf289ae55ffd996bbc7a6ce0535bae95ea12bbf74102"
+ 
+ 
+ def now():
+@@ -82,7 +84,26 @@
+ def verify(require_reviews=True):
+     lock = read_json(LOCK)
+     digest = value_hash(lock["frozen"])
+-    if digest != lock["digest"] or digest != value_hash(snapshot()):
++    if digest != lock["digest"]:
++        raise ValueError("Invalid original lock digest")
++    current = snapshot()
++    if digest == DECEMBER_LOCK and AMENDMENT.exists():
++        # One recorded protocol amendment. All scientific inputs must match the original.
++        record = read_json(AMENDMENT)
++        when = datetime.fromisoformat(record["recorded_at"])
++        if (record["original_digest"] != digest or record["decision"] != "authorize_one_run"
++                or record["basis"] != "Member B explicit chat instruction"
++                or not datetime.fromisoformat(lock["created"]) <= when <= datetime.now(timezone.utc)
++                or record["review_file_sha256"] != file_hash(REVIEWS)
++                or record["protocol_diff_sha256"] != file_hash(ROOT / "docs/protocol/authorization.diff")):
++            raise PermissionError("Invalid single-campaign amendment")
++        expected = dict(lock["frozen"], source=lock["frozen"]["source"].copy())
++        for key in ("src/evaluation/campaign.py", "scripts/test_campaign.py"):
++            expected["source"][key] = record["source"][key]
++        if value_hash(current) != value_hash(expected) or value_hash(current) != record["execution_digest"]:
++            raise ValueError("Execution state differs from the amendment")
++        return dict(lock, authorization=record)
++    if digest != value_hash(current):
+         raise ValueError("Lock drift. Test stays closed.")
+     if require_reviews:
+         reviews = read_json(REVIEWS)
+@@ -115,11 +136,12 @@
+         split, permit = "val", None
+         out = ROOT / "outputs/experiments/study" / ("rehearsal-" + lock["digest"][:16])
+     else:
+-        # The only test access in this module. Both reviews and all hashes have passed.
++        # Verification above binds the authorization to this exact configuration.
+         split, permit = "test", dict(state, reviewed=True)
+         out = ROOT / "outputs/heldout" / lock["digest"]
+     out.mkdir(parents=True, exist_ok=False)
+     write_json(out / "started.json", dict(start=now(), digest=lock["digest"], split=split,
++                                           authorization=lock.get("authorization"),
+                                            reviews=None if rehearse else read_json(REVIEWS)))
+     inputs = release.read(split, lock=permit)
+     gold = release.read(split, "gold", lock=permit)
+--- a/scripts/test_campaign.py
++++ b/scripts/test_campaign.py
+@@ -11,7 +11,9 @@
+     if action == "freeze":
+         freeze()
+     elif action == "check":
+-        print("Both approvals verified", verify()["digest"])
++        lock = verify()
++        print("Single-run amendment verified" if lock.get("authorization") else
++              "Both approvals verified", lock["digest"])
+     else:
+         execute(rehearse=action == "rehearse")
+ 

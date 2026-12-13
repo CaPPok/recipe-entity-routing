@@ -1,0 +1,2699 @@
+{
+  "primary_E1": {
+    "macro_f1": 0.7813878676470588,
+    "macro_types": 8,
+    "micro": {
+      "f1": 0.9178082191780822,
+      "fn": 6,
+      "fp": 6,
+      "precision": 0.9178082191780822,
+      "recall": 0.9178082191780822,
+      "support": 73,
+      "tp": 67
+    },
+    "per_type": {
+      "ACTION_BY_CHEF": {
+        "f1": 0.8823529411764706,
+        "fn": 1,
+        "fp": 3,
+        "precision": 0.8333333333333334,
+        "recall": 0.9375,
+        "support": 16,
+        "tp": 15
+      },
+      "ACTION_BY_CHEF_DISCONTINUOUS": {
+        "f1": 0.0,
+        "fn": 2,
+        "fp": 0,
+        "precision": null,
+        "recall": 0.0,
+        "support": 2,
+        "tp": 0
+      },
+      "ACTION_BY_FOOD": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "support": 0,
+        "tp": 0
+      },
+      "ACTION_BY_TOOL": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "support": 0,
+        "tp": 0
+      },
+      "DURATION": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 5,
+        "tp": 5
+      },
+      "FOOD": {
+        "f1": 0.96875,
+        "fn": 0,
+        "fp": 2,
+        "precision": 0.9393939393939394,
+        "recall": 1.0,
+        "support": 31,
+        "tp": 31
+      },
+      "FOOD_STATE": {
+        "f1": 0.9,
+        "fn": 2,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.8181818181818182,
+        "support": 11,
+        "tp": 9
+      },
+      "QUANTITY": {
+        "f1": 0.5,
+        "fn": 1,
+        "fp": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "support": 2,
+        "tp": 1
+      },
+      "TOOL": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 2,
+        "tp": 2
+      },
+      "TOOL_STATE": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 4,
+        "tp": 4
+      }
+    },
+    "rare_entities": {
+      "f1": 0.0,
+      "fn": 2,
+      "fp": 0,
+      "precision": null,
+      "recall": 0.0,
+      "support": 2,
+      "tp": 0
+    },
+    "recipes": 4,
+    "sentences": 16,
+    "subsets": {
+      "empty": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      },
+      "long": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      },
+      "many_types": {
+        "f1": 0.8292682926829268,
+        "fn": 3,
+        "fp": 4,
+        "precision": 0.8095238095238095,
+        "recall": 0.85,
+        "sentences": 3,
+        "support": 20,
+        "tp": 17
+      },
+      "mixed": {
+        "f1": 0.8958333333333334,
+        "fn": 5,
+        "fp": 5,
+        "precision": 0.8958333333333334,
+        "recall": 0.8958333333333334,
+        "sentences": 10,
+        "support": 48,
+        "tp": 43
+      },
+      "rare_present": {
+        "f1": 0.8461538461538461,
+        "fn": 2,
+        "fp": 2,
+        "precision": 0.8461538461538461,
+        "recall": 0.8461538461538461,
+        "sentences": 2,
+        "support": 13,
+        "tp": 11
+      },
+      "structural": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      }
+    }
+  },
+  "primary_E2": {
+    "macro_f1": 0.8537777326839827,
+    "macro_types": 8,
+    "micro": {
+      "f1": 0.9324324324324325,
+      "fn": 4,
+      "fp": 6,
+      "precision": 0.92,
+      "recall": 0.9452054794520548,
+      "support": 73,
+      "tp": 69
+    },
+    "per_type": {
+      "ACTION_BY_CHEF": {
+        "f1": 0.9090909090909091,
+        "fn": 1,
+        "fp": 2,
+        "precision": 0.8823529411764706,
+        "recall": 0.9375,
+        "support": 16,
+        "tp": 15
+      },
+      "ACTION_BY_CHEF_DISCONTINUOUS": {
+        "f1": 0.5,
+        "fn": 1,
+        "fp": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "support": 2,
+        "tp": 1
+      },
+      "ACTION_BY_FOOD": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "support": 0,
+        "tp": 0
+      },
+      "ACTION_BY_TOOL": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "support": 0,
+        "tp": 0
+      },
+      "DURATION": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 5,
+        "tp": 5
+      },
+      "FOOD": {
+        "f1": 0.96875,
+        "fn": 0,
+        "fp": 2,
+        "precision": 0.9393939393939394,
+        "recall": 1.0,
+        "support": 31,
+        "tp": 31
+      },
+      "FOOD_STATE": {
+        "f1": 0.9523809523809523,
+        "fn": 1,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.9090909090909091,
+        "support": 11,
+        "tp": 10
+      },
+      "QUANTITY": {
+        "f1": 0.5,
+        "fn": 1,
+        "fp": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "support": 2,
+        "tp": 1
+      },
+      "TOOL": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 2,
+        "tp": 2
+      },
+      "TOOL_STATE": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 4,
+        "tp": 4
+      }
+    },
+    "rare_entities": {
+      "f1": 0.5,
+      "fn": 1,
+      "fp": 1,
+      "precision": 0.5,
+      "recall": 0.5,
+      "support": 2,
+      "tp": 1
+    },
+    "recipes": 4,
+    "routing": {
+      "empty_queries": 0,
+      "empty_sentences": 0,
+      "macro_recall": 1.0,
+      "micro_recall": 1.0,
+      "per_type": {
+        "ACTION_BY_CHEF": {
+          "recall": 1.0,
+          "support": 15
+        },
+        "ACTION_BY_CHEF_DISCONTINUOUS": {
+          "recall": 1.0,
+          "support": 2
+        },
+        "ACTION_BY_FOOD": {
+          "recall": null,
+          "support": 0
+        },
+        "ACTION_BY_TOOL": {
+          "recall": null,
+          "support": 0
+        },
+        "DURATION": {
+          "recall": 1.0,
+          "support": 5
+        },
+        "FOOD": {
+          "recall": 1.0,
+          "support": 12
+        },
+        "FOOD_STATE": {
+          "recall": 1.0,
+          "support": 7
+        },
+        "QUANTITY": {
+          "recall": 1.0,
+          "support": 2
+        },
+        "TOOL": {
+          "recall": 1.0,
+          "support": 2
+        },
+        "TOOL_STATE": {
+          "recall": 1.0,
+          "support": 4
+        }
+      },
+      "selected_per_recipe": 40.0,
+      "selected_per_sentence": 10.0,
+      "skipped_entities": 0
+    },
+    "sentences": 16,
+    "subsets": {
+      "empty": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      },
+      "long": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      },
+      "many_types": {
+        "f1": 0.8780487804878049,
+        "fn": 2,
+        "fp": 3,
+        "precision": 0.8571428571428571,
+        "recall": 0.9,
+        "sentences": 3,
+        "support": 20,
+        "tp": 18
+      },
+      "mixed": {
+        "f1": 0.9278350515463918,
+        "fn": 3,
+        "fp": 4,
+        "precision": 0.9183673469387755,
+        "recall": 0.9375,
+        "sentences": 10,
+        "support": 48,
+        "tp": 45
+      },
+      "rare_present": {
+        "f1": 0.8888888888888888,
+        "fn": 1,
+        "fp": 2,
+        "precision": 0.8571428571428571,
+        "recall": 0.9230769230769231,
+        "sentences": 2,
+        "support": 13,
+        "tp": 12
+      },
+      "structural": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      }
+    }
+  },
+  "primary_E3": {
+    "macro_f1": 0.8537777326839827,
+    "macro_types": 8,
+    "micro": {
+      "f1": 0.9324324324324325,
+      "fn": 4,
+      "fp": 6,
+      "precision": 0.92,
+      "recall": 0.9452054794520548,
+      "support": 73,
+      "tp": 69
+    },
+    "per_type": {
+      "ACTION_BY_CHEF": {
+        "f1": 0.9090909090909091,
+        "fn": 1,
+        "fp": 2,
+        "precision": 0.8823529411764706,
+        "recall": 0.9375,
+        "support": 16,
+        "tp": 15
+      },
+      "ACTION_BY_CHEF_DISCONTINUOUS": {
+        "f1": 0.5,
+        "fn": 1,
+        "fp": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "support": 2,
+        "tp": 1
+      },
+      "ACTION_BY_FOOD": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "support": 0,
+        "tp": 0
+      },
+      "ACTION_BY_TOOL": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "support": 0,
+        "tp": 0
+      },
+      "DURATION": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 5,
+        "tp": 5
+      },
+      "FOOD": {
+        "f1": 0.96875,
+        "fn": 0,
+        "fp": 2,
+        "precision": 0.9393939393939394,
+        "recall": 1.0,
+        "support": 31,
+        "tp": 31
+      },
+      "FOOD_STATE": {
+        "f1": 0.9523809523809523,
+        "fn": 1,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.9090909090909091,
+        "support": 11,
+        "tp": 10
+      },
+      "QUANTITY": {
+        "f1": 0.5,
+        "fn": 1,
+        "fp": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "support": 2,
+        "tp": 1
+      },
+      "TOOL": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 2,
+        "tp": 2
+      },
+      "TOOL_STATE": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 4,
+        "tp": 4
+      }
+    },
+    "rare_entities": {
+      "f1": 0.5,
+      "fn": 1,
+      "fp": 1,
+      "precision": 0.5,
+      "recall": 0.5,
+      "support": 2,
+      "tp": 1
+    },
+    "recipes": 4,
+    "routing": {
+      "empty_queries": 0,
+      "empty_sentences": 0,
+      "macro_recall": 1.0,
+      "micro_recall": 1.0,
+      "per_type": {
+        "ACTION_BY_CHEF": {
+          "recall": 1.0,
+          "support": 15
+        },
+        "ACTION_BY_CHEF_DISCONTINUOUS": {
+          "recall": 1.0,
+          "support": 2
+        },
+        "ACTION_BY_FOOD": {
+          "recall": null,
+          "support": 0
+        },
+        "ACTION_BY_TOOL": {
+          "recall": null,
+          "support": 0
+        },
+        "DURATION": {
+          "recall": 1.0,
+          "support": 5
+        },
+        "FOOD": {
+          "recall": 1.0,
+          "support": 12
+        },
+        "FOOD_STATE": {
+          "recall": 1.0,
+          "support": 7
+        },
+        "QUANTITY": {
+          "recall": 1.0,
+          "support": 2
+        },
+        "TOOL": {
+          "recall": 1.0,
+          "support": 2
+        },
+        "TOOL_STATE": {
+          "recall": 1.0,
+          "support": 4
+        }
+      },
+      "selected_per_recipe": 40.0,
+      "selected_per_sentence": 10.0,
+      "skipped_entities": 0
+    },
+    "sentences": 16,
+    "subsets": {
+      "empty": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      },
+      "long": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      },
+      "many_types": {
+        "f1": 0.8780487804878049,
+        "fn": 2,
+        "fp": 3,
+        "precision": 0.8571428571428571,
+        "recall": 0.9,
+        "sentences": 3,
+        "support": 20,
+        "tp": 18
+      },
+      "mixed": {
+        "f1": 0.9278350515463918,
+        "fn": 3,
+        "fp": 4,
+        "precision": 0.9183673469387755,
+        "recall": 0.9375,
+        "sentences": 10,
+        "support": 48,
+        "tp": 45
+      },
+      "rare_present": {
+        "f1": 0.8888888888888888,
+        "fn": 1,
+        "fp": 2,
+        "precision": 0.8571428571428571,
+        "recall": 0.9230769230769231,
+        "sentences": 2,
+        "support": 13,
+        "tp": 12
+      },
+      "structural": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      }
+    }
+  },
+  "primary_E4": {
+    "macro_f1": 0.8537777326839827,
+    "macro_types": 8,
+    "micro": {
+      "f1": 0.9324324324324325,
+      "fn": 4,
+      "fp": 6,
+      "precision": 0.92,
+      "recall": 0.9452054794520548,
+      "support": 73,
+      "tp": 69
+    },
+    "per_type": {
+      "ACTION_BY_CHEF": {
+        "f1": 0.9090909090909091,
+        "fn": 1,
+        "fp": 2,
+        "precision": 0.8823529411764706,
+        "recall": 0.9375,
+        "support": 16,
+        "tp": 15
+      },
+      "ACTION_BY_CHEF_DISCONTINUOUS": {
+        "f1": 0.5,
+        "fn": 1,
+        "fp": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "support": 2,
+        "tp": 1
+      },
+      "ACTION_BY_FOOD": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "support": 0,
+        "tp": 0
+      },
+      "ACTION_BY_TOOL": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "support": 0,
+        "tp": 0
+      },
+      "DURATION": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 5,
+        "tp": 5
+      },
+      "FOOD": {
+        "f1": 0.96875,
+        "fn": 0,
+        "fp": 2,
+        "precision": 0.9393939393939394,
+        "recall": 1.0,
+        "support": 31,
+        "tp": 31
+      },
+      "FOOD_STATE": {
+        "f1": 0.9523809523809523,
+        "fn": 1,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.9090909090909091,
+        "support": 11,
+        "tp": 10
+      },
+      "QUANTITY": {
+        "f1": 0.5,
+        "fn": 1,
+        "fp": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "support": 2,
+        "tp": 1
+      },
+      "TOOL": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 2,
+        "tp": 2
+      },
+      "TOOL_STATE": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 4,
+        "tp": 4
+      }
+    },
+    "rare_entities": {
+      "f1": 0.5,
+      "fn": 1,
+      "fp": 1,
+      "precision": 0.5,
+      "recall": 0.5,
+      "support": 2,
+      "tp": 1
+    },
+    "recipes": 4,
+    "routing": {
+      "empty_queries": 0,
+      "empty_sentences": 0,
+      "macro_recall": 1.0,
+      "micro_recall": 1.0,
+      "per_type": {
+        "ACTION_BY_CHEF": {
+          "recall": 1.0,
+          "support": 15
+        },
+        "ACTION_BY_CHEF_DISCONTINUOUS": {
+          "recall": 1.0,
+          "support": 2
+        },
+        "ACTION_BY_FOOD": {
+          "recall": null,
+          "support": 0
+        },
+        "ACTION_BY_TOOL": {
+          "recall": null,
+          "support": 0
+        },
+        "DURATION": {
+          "recall": 1.0,
+          "support": 5
+        },
+        "FOOD": {
+          "recall": 1.0,
+          "support": 12
+        },
+        "FOOD_STATE": {
+          "recall": 1.0,
+          "support": 7
+        },
+        "QUANTITY": {
+          "recall": 1.0,
+          "support": 2
+        },
+        "TOOL": {
+          "recall": 1.0,
+          "support": 2
+        },
+        "TOOL_STATE": {
+          "recall": 1.0,
+          "support": 4
+        }
+      },
+      "selected_per_recipe": 40.0,
+      "selected_per_sentence": 10.0,
+      "skipped_entities": 0
+    },
+    "sentences": 16,
+    "subsets": {
+      "empty": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      },
+      "long": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      },
+      "many_types": {
+        "f1": 0.8780487804878049,
+        "fn": 2,
+        "fp": 3,
+        "precision": 0.8571428571428571,
+        "recall": 0.9,
+        "sentences": 3,
+        "support": 20,
+        "tp": 18
+      },
+      "mixed": {
+        "f1": 0.9278350515463918,
+        "fn": 3,
+        "fp": 4,
+        "precision": 0.9183673469387755,
+        "recall": 0.9375,
+        "sentences": 10,
+        "support": 48,
+        "tp": 45
+      },
+      "rare_present": {
+        "f1": 0.8888888888888888,
+        "fn": 1,
+        "fp": 2,
+        "precision": 0.8571428571428571,
+        "recall": 0.9230769230769231,
+        "sentences": 2,
+        "support": 13,
+        "tp": 12
+      },
+      "structural": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      }
+    }
+  },
+  "primary_E5": {
+    "macro_f1": 0.8537777326839827,
+    "macro_types": 8,
+    "micro": {
+      "f1": 0.9324324324324325,
+      "fn": 4,
+      "fp": 6,
+      "precision": 0.92,
+      "recall": 0.9452054794520548,
+      "support": 73,
+      "tp": 69
+    },
+    "per_type": {
+      "ACTION_BY_CHEF": {
+        "f1": 0.9090909090909091,
+        "fn": 1,
+        "fp": 2,
+        "precision": 0.8823529411764706,
+        "recall": 0.9375,
+        "support": 16,
+        "tp": 15
+      },
+      "ACTION_BY_CHEF_DISCONTINUOUS": {
+        "f1": 0.5,
+        "fn": 1,
+        "fp": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "support": 2,
+        "tp": 1
+      },
+      "ACTION_BY_FOOD": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "support": 0,
+        "tp": 0
+      },
+      "ACTION_BY_TOOL": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "support": 0,
+        "tp": 0
+      },
+      "DURATION": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 5,
+        "tp": 5
+      },
+      "FOOD": {
+        "f1": 0.96875,
+        "fn": 0,
+        "fp": 2,
+        "precision": 0.9393939393939394,
+        "recall": 1.0,
+        "support": 31,
+        "tp": 31
+      },
+      "FOOD_STATE": {
+        "f1": 0.9523809523809523,
+        "fn": 1,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.9090909090909091,
+        "support": 11,
+        "tp": 10
+      },
+      "QUANTITY": {
+        "f1": 0.5,
+        "fn": 1,
+        "fp": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "support": 2,
+        "tp": 1
+      },
+      "TOOL": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 2,
+        "tp": 2
+      },
+      "TOOL_STATE": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 4,
+        "tp": 4
+      }
+    },
+    "rare_entities": {
+      "f1": 0.5,
+      "fn": 1,
+      "fp": 1,
+      "precision": 0.5,
+      "recall": 0.5,
+      "support": 2,
+      "tp": 1
+    },
+    "recipes": 4,
+    "routing": {
+      "empty_queries": 0,
+      "empty_sentences": 0,
+      "macro_recall": 1.0,
+      "micro_recall": 1.0,
+      "per_type": {
+        "ACTION_BY_CHEF": {
+          "recall": 1.0,
+          "support": 15
+        },
+        "ACTION_BY_CHEF_DISCONTINUOUS": {
+          "recall": 1.0,
+          "support": 2
+        },
+        "ACTION_BY_FOOD": {
+          "recall": null,
+          "support": 0
+        },
+        "ACTION_BY_TOOL": {
+          "recall": null,
+          "support": 0
+        },
+        "DURATION": {
+          "recall": 1.0,
+          "support": 5
+        },
+        "FOOD": {
+          "recall": 1.0,
+          "support": 12
+        },
+        "FOOD_STATE": {
+          "recall": 1.0,
+          "support": 7
+        },
+        "QUANTITY": {
+          "recall": 1.0,
+          "support": 2
+        },
+        "TOOL": {
+          "recall": 1.0,
+          "support": 2
+        },
+        "TOOL_STATE": {
+          "recall": 1.0,
+          "support": 4
+        }
+      },
+      "selected_per_recipe": 40.0,
+      "selected_per_sentence": 10.0,
+      "skipped_entities": 0
+    },
+    "sentences": 16,
+    "subsets": {
+      "empty": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      },
+      "long": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      },
+      "many_types": {
+        "f1": 0.8780487804878049,
+        "fn": 2,
+        "fp": 3,
+        "precision": 0.8571428571428571,
+        "recall": 0.9,
+        "sentences": 3,
+        "support": 20,
+        "tp": 18
+      },
+      "mixed": {
+        "f1": 0.9278350515463918,
+        "fn": 3,
+        "fp": 4,
+        "precision": 0.9183673469387755,
+        "recall": 0.9375,
+        "sentences": 10,
+        "support": 48,
+        "tp": 45
+      },
+      "rare_present": {
+        "f1": 0.8888888888888888,
+        "fn": 1,
+        "fp": 2,
+        "precision": 0.8571428571428571,
+        "recall": 0.9230769230769231,
+        "sentences": 2,
+        "support": 13,
+        "tp": 12
+      },
+      "structural": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      }
+    }
+  },
+  "primary_E6a": {
+    "macro_f1": 0.8537777326839827,
+    "macro_types": 8,
+    "micro": {
+      "f1": 0.9324324324324325,
+      "fn": 4,
+      "fp": 6,
+      "precision": 0.92,
+      "recall": 0.9452054794520548,
+      "support": 73,
+      "tp": 69
+    },
+    "per_type": {
+      "ACTION_BY_CHEF": {
+        "f1": 0.9090909090909091,
+        "fn": 1,
+        "fp": 2,
+        "precision": 0.8823529411764706,
+        "recall": 0.9375,
+        "support": 16,
+        "tp": 15
+      },
+      "ACTION_BY_CHEF_DISCONTINUOUS": {
+        "f1": 0.5,
+        "fn": 1,
+        "fp": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "support": 2,
+        "tp": 1
+      },
+      "ACTION_BY_FOOD": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "support": 0,
+        "tp": 0
+      },
+      "ACTION_BY_TOOL": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "support": 0,
+        "tp": 0
+      },
+      "DURATION": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 5,
+        "tp": 5
+      },
+      "FOOD": {
+        "f1": 0.96875,
+        "fn": 0,
+        "fp": 2,
+        "precision": 0.9393939393939394,
+        "recall": 1.0,
+        "support": 31,
+        "tp": 31
+      },
+      "FOOD_STATE": {
+        "f1": 0.9523809523809523,
+        "fn": 1,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.9090909090909091,
+        "support": 11,
+        "tp": 10
+      },
+      "QUANTITY": {
+        "f1": 0.5,
+        "fn": 1,
+        "fp": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "support": 2,
+        "tp": 1
+      },
+      "TOOL": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 2,
+        "tp": 2
+      },
+      "TOOL_STATE": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 4,
+        "tp": 4
+      }
+    },
+    "rare_entities": {
+      "f1": 0.5,
+      "fn": 1,
+      "fp": 1,
+      "precision": 0.5,
+      "recall": 0.5,
+      "support": 2,
+      "tp": 1
+    },
+    "recipes": 4,
+    "routing": {
+      "empty_queries": 0,
+      "empty_sentences": 0,
+      "macro_recall": 1.0,
+      "micro_recall": 1.0,
+      "per_type": {
+        "ACTION_BY_CHEF": {
+          "recall": 1.0,
+          "support": 15
+        },
+        "ACTION_BY_CHEF_DISCONTINUOUS": {
+          "recall": 1.0,
+          "support": 2
+        },
+        "ACTION_BY_FOOD": {
+          "recall": null,
+          "support": 0
+        },
+        "ACTION_BY_TOOL": {
+          "recall": null,
+          "support": 0
+        },
+        "DURATION": {
+          "recall": 1.0,
+          "support": 5
+        },
+        "FOOD": {
+          "recall": 1.0,
+          "support": 12
+        },
+        "FOOD_STATE": {
+          "recall": 1.0,
+          "support": 7
+        },
+        "QUANTITY": {
+          "recall": 1.0,
+          "support": 2
+        },
+        "TOOL": {
+          "recall": 1.0,
+          "support": 2
+        },
+        "TOOL_STATE": {
+          "recall": 1.0,
+          "support": 4
+        }
+      },
+      "selected_per_recipe": 40.0,
+      "selected_per_sentence": 10.0,
+      "skipped_entities": 0
+    },
+    "sentences": 16,
+    "subsets": {
+      "empty": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      },
+      "long": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      },
+      "many_types": {
+        "f1": 0.8780487804878049,
+        "fn": 2,
+        "fp": 3,
+        "precision": 0.8571428571428571,
+        "recall": 0.9,
+        "sentences": 3,
+        "support": 20,
+        "tp": 18
+      },
+      "mixed": {
+        "f1": 0.9278350515463918,
+        "fn": 3,
+        "fp": 4,
+        "precision": 0.9183673469387755,
+        "recall": 0.9375,
+        "sentences": 10,
+        "support": 48,
+        "tp": 45
+      },
+      "rare_present": {
+        "f1": 0.8888888888888888,
+        "fn": 1,
+        "fp": 2,
+        "precision": 0.8571428571428571,
+        "recall": 0.9230769230769231,
+        "sentences": 2,
+        "support": 13,
+        "tp": 12
+      },
+      "structural": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      }
+    }
+  },
+  "primary_E6b": {
+    "macro_f1": 0.8537777326839827,
+    "macro_types": 8,
+    "micro": {
+      "f1": 0.9324324324324325,
+      "fn": 4,
+      "fp": 6,
+      "precision": 0.92,
+      "recall": 0.9452054794520548,
+      "support": 73,
+      "tp": 69
+    },
+    "per_type": {
+      "ACTION_BY_CHEF": {
+        "f1": 0.9090909090909091,
+        "fn": 1,
+        "fp": 2,
+        "precision": 0.8823529411764706,
+        "recall": 0.9375,
+        "support": 16,
+        "tp": 15
+      },
+      "ACTION_BY_CHEF_DISCONTINUOUS": {
+        "f1": 0.5,
+        "fn": 1,
+        "fp": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "support": 2,
+        "tp": 1
+      },
+      "ACTION_BY_FOOD": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "support": 0,
+        "tp": 0
+      },
+      "ACTION_BY_TOOL": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "support": 0,
+        "tp": 0
+      },
+      "DURATION": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 5,
+        "tp": 5
+      },
+      "FOOD": {
+        "f1": 0.96875,
+        "fn": 0,
+        "fp": 2,
+        "precision": 0.9393939393939394,
+        "recall": 1.0,
+        "support": 31,
+        "tp": 31
+      },
+      "FOOD_STATE": {
+        "f1": 0.9523809523809523,
+        "fn": 1,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.9090909090909091,
+        "support": 11,
+        "tp": 10
+      },
+      "QUANTITY": {
+        "f1": 0.5,
+        "fn": 1,
+        "fp": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "support": 2,
+        "tp": 1
+      },
+      "TOOL": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 2,
+        "tp": 2
+      },
+      "TOOL_STATE": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 4,
+        "tp": 4
+      }
+    },
+    "rare_entities": {
+      "f1": 0.5,
+      "fn": 1,
+      "fp": 1,
+      "precision": 0.5,
+      "recall": 0.5,
+      "support": 2,
+      "tp": 1
+    },
+    "recipes": 4,
+    "routing": {
+      "empty_queries": 0,
+      "empty_sentences": 0,
+      "macro_recall": 1.0,
+      "micro_recall": 1.0,
+      "per_type": {
+        "ACTION_BY_CHEF": {
+          "recall": 1.0,
+          "support": 15
+        },
+        "ACTION_BY_CHEF_DISCONTINUOUS": {
+          "recall": 1.0,
+          "support": 2
+        },
+        "ACTION_BY_FOOD": {
+          "recall": null,
+          "support": 0
+        },
+        "ACTION_BY_TOOL": {
+          "recall": null,
+          "support": 0
+        },
+        "DURATION": {
+          "recall": 1.0,
+          "support": 5
+        },
+        "FOOD": {
+          "recall": 1.0,
+          "support": 12
+        },
+        "FOOD_STATE": {
+          "recall": 1.0,
+          "support": 7
+        },
+        "QUANTITY": {
+          "recall": 1.0,
+          "support": 2
+        },
+        "TOOL": {
+          "recall": 1.0,
+          "support": 2
+        },
+        "TOOL_STATE": {
+          "recall": 1.0,
+          "support": 4
+        }
+      },
+      "selected_per_recipe": 40.0,
+      "selected_per_sentence": 10.0,
+      "skipped_entities": 0
+    },
+    "sentences": 16,
+    "subsets": {
+      "empty": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      },
+      "long": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      },
+      "many_types": {
+        "f1": 0.8780487804878049,
+        "fn": 2,
+        "fp": 3,
+        "precision": 0.8571428571428571,
+        "recall": 0.9,
+        "sentences": 3,
+        "support": 20,
+        "tp": 18
+      },
+      "mixed": {
+        "f1": 0.9278350515463918,
+        "fn": 3,
+        "fp": 4,
+        "precision": 0.9183673469387755,
+        "recall": 0.9375,
+        "sentences": 10,
+        "support": 48,
+        "tp": 45
+      },
+      "rare_present": {
+        "f1": 0.8888888888888888,
+        "fn": 1,
+        "fp": 2,
+        "precision": 0.8571428571428571,
+        "recall": 0.9230769230769231,
+        "sentences": 2,
+        "support": 13,
+        "tp": 12
+      },
+      "structural": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      }
+    }
+  },
+  "supplementary_E3": {
+    "macro_f1": 0.8537777326839827,
+    "macro_types": 8,
+    "micro": {
+      "f1": 0.9324324324324325,
+      "fn": 4,
+      "fp": 6,
+      "precision": 0.92,
+      "recall": 0.9452054794520548,
+      "support": 73,
+      "tp": 69
+    },
+    "per_type": {
+      "ACTION_BY_CHEF": {
+        "f1": 0.9090909090909091,
+        "fn": 1,
+        "fp": 2,
+        "precision": 0.8823529411764706,
+        "recall": 0.9375,
+        "support": 16,
+        "tp": 15
+      },
+      "ACTION_BY_CHEF_DISCONTINUOUS": {
+        "f1": 0.5,
+        "fn": 1,
+        "fp": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "support": 2,
+        "tp": 1
+      },
+      "ACTION_BY_FOOD": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "support": 0,
+        "tp": 0
+      },
+      "ACTION_BY_TOOL": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "support": 0,
+        "tp": 0
+      },
+      "DURATION": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 5,
+        "tp": 5
+      },
+      "FOOD": {
+        "f1": 0.96875,
+        "fn": 0,
+        "fp": 2,
+        "precision": 0.9393939393939394,
+        "recall": 1.0,
+        "support": 31,
+        "tp": 31
+      },
+      "FOOD_STATE": {
+        "f1": 0.9523809523809523,
+        "fn": 1,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.9090909090909091,
+        "support": 11,
+        "tp": 10
+      },
+      "QUANTITY": {
+        "f1": 0.5,
+        "fn": 1,
+        "fp": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "support": 2,
+        "tp": 1
+      },
+      "TOOL": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 2,
+        "tp": 2
+      },
+      "TOOL_STATE": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 4,
+        "tp": 4
+      }
+    },
+    "rare_entities": {
+      "f1": 0.5,
+      "fn": 1,
+      "fp": 1,
+      "precision": 0.5,
+      "recall": 0.5,
+      "support": 2,
+      "tp": 1
+    },
+    "recipes": 4,
+    "routing": {
+      "empty_queries": 0,
+      "empty_sentences": 0,
+      "macro_recall": 1.0,
+      "micro_recall": 1.0,
+      "per_type": {
+        "ACTION_BY_CHEF": {
+          "recall": 1.0,
+          "support": 15
+        },
+        "ACTION_BY_CHEF_DISCONTINUOUS": {
+          "recall": 1.0,
+          "support": 2
+        },
+        "ACTION_BY_FOOD": {
+          "recall": null,
+          "support": 0
+        },
+        "ACTION_BY_TOOL": {
+          "recall": null,
+          "support": 0
+        },
+        "DURATION": {
+          "recall": 1.0,
+          "support": 5
+        },
+        "FOOD": {
+          "recall": 1.0,
+          "support": 12
+        },
+        "FOOD_STATE": {
+          "recall": 1.0,
+          "support": 7
+        },
+        "QUANTITY": {
+          "recall": 1.0,
+          "support": 2
+        },
+        "TOOL": {
+          "recall": 1.0,
+          "support": 2
+        },
+        "TOOL_STATE": {
+          "recall": 1.0,
+          "support": 4
+        }
+      },
+      "selected_per_recipe": 36.0,
+      "selected_per_sentence": 9.0,
+      "skipped_entities": 0
+    },
+    "sentences": 16,
+    "subsets": {
+      "empty": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      },
+      "long": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      },
+      "many_types": {
+        "f1": 0.8780487804878049,
+        "fn": 2,
+        "fp": 3,
+        "precision": 0.8571428571428571,
+        "recall": 0.9,
+        "sentences": 3,
+        "support": 20,
+        "tp": 18
+      },
+      "mixed": {
+        "f1": 0.9278350515463918,
+        "fn": 3,
+        "fp": 4,
+        "precision": 0.9183673469387755,
+        "recall": 0.9375,
+        "sentences": 10,
+        "support": 48,
+        "tp": 45
+      },
+      "rare_present": {
+        "f1": 0.8888888888888888,
+        "fn": 1,
+        "fp": 2,
+        "precision": 0.8571428571428571,
+        "recall": 0.9230769230769231,
+        "sentences": 2,
+        "support": 13,
+        "tp": 12
+      },
+      "structural": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      }
+    }
+  },
+  "supplementary_E4": {
+    "macro_f1": 0.7912777326839827,
+    "macro_types": 8,
+    "micro": {
+      "f1": 0.9315068493150684,
+      "fn": 5,
+      "fp": 5,
+      "precision": 0.9315068493150684,
+      "recall": 0.9315068493150684,
+      "support": 73,
+      "tp": 68
+    },
+    "per_type": {
+      "ACTION_BY_CHEF": {
+        "f1": 0.9090909090909091,
+        "fn": 1,
+        "fp": 2,
+        "precision": 0.8823529411764706,
+        "recall": 0.9375,
+        "support": 16,
+        "tp": 15
+      },
+      "ACTION_BY_CHEF_DISCONTINUOUS": {
+        "f1": 0.0,
+        "fn": 2,
+        "fp": 0,
+        "precision": null,
+        "recall": 0.0,
+        "support": 2,
+        "tp": 0
+      },
+      "ACTION_BY_FOOD": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "support": 0,
+        "tp": 0
+      },
+      "ACTION_BY_TOOL": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "support": 0,
+        "tp": 0
+      },
+      "DURATION": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 5,
+        "tp": 5
+      },
+      "FOOD": {
+        "f1": 0.96875,
+        "fn": 0,
+        "fp": 2,
+        "precision": 0.9393939393939394,
+        "recall": 1.0,
+        "support": 31,
+        "tp": 31
+      },
+      "FOOD_STATE": {
+        "f1": 0.9523809523809523,
+        "fn": 1,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.9090909090909091,
+        "support": 11,
+        "tp": 10
+      },
+      "QUANTITY": {
+        "f1": 0.5,
+        "fn": 1,
+        "fp": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "support": 2,
+        "tp": 1
+      },
+      "TOOL": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 2,
+        "tp": 2
+      },
+      "TOOL_STATE": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 4,
+        "tp": 4
+      }
+    },
+    "rare_entities": {
+      "f1": 0.0,
+      "fn": 2,
+      "fp": 0,
+      "precision": null,
+      "recall": 0.0,
+      "support": 2,
+      "tp": 0
+    },
+    "recipes": 4,
+    "routing": {
+      "empty_queries": 0,
+      "empty_sentences": 0,
+      "macro_recall": 0.875,
+      "micro_recall": 0.9591836734693877,
+      "per_type": {
+        "ACTION_BY_CHEF": {
+          "recall": 1.0,
+          "support": 15
+        },
+        "ACTION_BY_CHEF_DISCONTINUOUS": {
+          "recall": 0.0,
+          "support": 2
+        },
+        "ACTION_BY_FOOD": {
+          "recall": null,
+          "support": 0
+        },
+        "ACTION_BY_TOOL": {
+          "recall": null,
+          "support": 0
+        },
+        "DURATION": {
+          "recall": 1.0,
+          "support": 5
+        },
+        "FOOD": {
+          "recall": 1.0,
+          "support": 12
+        },
+        "FOOD_STATE": {
+          "recall": 1.0,
+          "support": 7
+        },
+        "QUANTITY": {
+          "recall": 1.0,
+          "support": 2
+        },
+        "TOOL": {
+          "recall": 1.0,
+          "support": 2
+        },
+        "TOOL_STATE": {
+          "recall": 1.0,
+          "support": 4
+        }
+      },
+      "selected_per_recipe": 14.25,
+      "selected_per_sentence": 3.5625,
+      "skipped_entities": 2
+    },
+    "sentences": 16,
+    "subsets": {
+      "empty": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      },
+      "long": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      },
+      "many_types": {
+        "f1": 0.85,
+        "fn": 3,
+        "fp": 3,
+        "precision": 0.85,
+        "recall": 0.85,
+        "sentences": 3,
+        "support": 20,
+        "tp": 17
+      },
+      "mixed": {
+        "f1": 0.9166666666666666,
+        "fn": 4,
+        "fp": 4,
+        "precision": 0.9166666666666666,
+        "recall": 0.9166666666666666,
+        "sentences": 10,
+        "support": 48,
+        "tp": 44
+      },
+      "rare_present": {
+        "f1": 0.88,
+        "fn": 2,
+        "fp": 1,
+        "precision": 0.9166666666666666,
+        "recall": 0.8461538461538461,
+        "sentences": 2,
+        "support": 13,
+        "tp": 11
+      },
+      "structural": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      }
+    }
+  },
+  "supplementary_E5": {
+    "macro_f1": 0.8537777326839827,
+    "macro_types": 8,
+    "micro": {
+      "f1": 0.9324324324324325,
+      "fn": 4,
+      "fp": 6,
+      "precision": 0.92,
+      "recall": 0.9452054794520548,
+      "support": 73,
+      "tp": 69
+    },
+    "per_type": {
+      "ACTION_BY_CHEF": {
+        "f1": 0.9090909090909091,
+        "fn": 1,
+        "fp": 2,
+        "precision": 0.8823529411764706,
+        "recall": 0.9375,
+        "support": 16,
+        "tp": 15
+      },
+      "ACTION_BY_CHEF_DISCONTINUOUS": {
+        "f1": 0.5,
+        "fn": 1,
+        "fp": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "support": 2,
+        "tp": 1
+      },
+      "ACTION_BY_FOOD": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "support": 0,
+        "tp": 0
+      },
+      "ACTION_BY_TOOL": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "support": 0,
+        "tp": 0
+      },
+      "DURATION": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 5,
+        "tp": 5
+      },
+      "FOOD": {
+        "f1": 0.96875,
+        "fn": 0,
+        "fp": 2,
+        "precision": 0.9393939393939394,
+        "recall": 1.0,
+        "support": 31,
+        "tp": 31
+      },
+      "FOOD_STATE": {
+        "f1": 0.9523809523809523,
+        "fn": 1,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.9090909090909091,
+        "support": 11,
+        "tp": 10
+      },
+      "QUANTITY": {
+        "f1": 0.5,
+        "fn": 1,
+        "fp": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "support": 2,
+        "tp": 1
+      },
+      "TOOL": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 2,
+        "tp": 2
+      },
+      "TOOL_STATE": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 4,
+        "tp": 4
+      }
+    },
+    "rare_entities": {
+      "f1": 0.5,
+      "fn": 1,
+      "fp": 1,
+      "precision": 0.5,
+      "recall": 0.5,
+      "support": 2,
+      "tp": 1
+    },
+    "recipes": 4,
+    "routing": {
+      "empty_queries": 0,
+      "empty_sentences": 0,
+      "macro_recall": 1.0,
+      "micro_recall": 1.0,
+      "per_type": {
+        "ACTION_BY_CHEF": {
+          "recall": 1.0,
+          "support": 15
+        },
+        "ACTION_BY_CHEF_DISCONTINUOUS": {
+          "recall": 1.0,
+          "support": 2
+        },
+        "ACTION_BY_FOOD": {
+          "recall": null,
+          "support": 0
+        },
+        "ACTION_BY_TOOL": {
+          "recall": null,
+          "support": 0
+        },
+        "DURATION": {
+          "recall": 1.0,
+          "support": 5
+        },
+        "FOOD": {
+          "recall": 1.0,
+          "support": 12
+        },
+        "FOOD_STATE": {
+          "recall": 1.0,
+          "support": 7
+        },
+        "QUANTITY": {
+          "recall": 1.0,
+          "support": 2
+        },
+        "TOOL": {
+          "recall": 1.0,
+          "support": 2
+        },
+        "TOOL_STATE": {
+          "recall": 1.0,
+          "support": 4
+        }
+      },
+      "selected_per_recipe": 23.25,
+      "selected_per_sentence": 5.8125,
+      "skipped_entities": 0
+    },
+    "sentences": 16,
+    "subsets": {
+      "empty": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      },
+      "long": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      },
+      "many_types": {
+        "f1": 0.8780487804878049,
+        "fn": 2,
+        "fp": 3,
+        "precision": 0.8571428571428571,
+        "recall": 0.9,
+        "sentences": 3,
+        "support": 20,
+        "tp": 18
+      },
+      "mixed": {
+        "f1": 0.9278350515463918,
+        "fn": 3,
+        "fp": 4,
+        "precision": 0.9183673469387755,
+        "recall": 0.9375,
+        "sentences": 10,
+        "support": 48,
+        "tp": 45
+      },
+      "rare_present": {
+        "f1": 0.8888888888888888,
+        "fn": 1,
+        "fp": 2,
+        "precision": 0.8571428571428571,
+        "recall": 0.9230769230769231,
+        "sentences": 2,
+        "support": 13,
+        "tp": 12
+      },
+      "structural": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      }
+    }
+  },
+  "supplementary_E6a": {
+    "macro_f1": 0.7912777326839827,
+    "macro_types": 8,
+    "micro": {
+      "f1": 0.9315068493150684,
+      "fn": 5,
+      "fp": 5,
+      "precision": 0.9315068493150684,
+      "recall": 0.9315068493150684,
+      "support": 73,
+      "tp": 68
+    },
+    "per_type": {
+      "ACTION_BY_CHEF": {
+        "f1": 0.9090909090909091,
+        "fn": 1,
+        "fp": 2,
+        "precision": 0.8823529411764706,
+        "recall": 0.9375,
+        "support": 16,
+        "tp": 15
+      },
+      "ACTION_BY_CHEF_DISCONTINUOUS": {
+        "f1": 0.0,
+        "fn": 2,
+        "fp": 0,
+        "precision": null,
+        "recall": 0.0,
+        "support": 2,
+        "tp": 0
+      },
+      "ACTION_BY_FOOD": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "support": 0,
+        "tp": 0
+      },
+      "ACTION_BY_TOOL": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "support": 0,
+        "tp": 0
+      },
+      "DURATION": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 5,
+        "tp": 5
+      },
+      "FOOD": {
+        "f1": 0.96875,
+        "fn": 0,
+        "fp": 2,
+        "precision": 0.9393939393939394,
+        "recall": 1.0,
+        "support": 31,
+        "tp": 31
+      },
+      "FOOD_STATE": {
+        "f1": 0.9523809523809523,
+        "fn": 1,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.9090909090909091,
+        "support": 11,
+        "tp": 10
+      },
+      "QUANTITY": {
+        "f1": 0.5,
+        "fn": 1,
+        "fp": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "support": 2,
+        "tp": 1
+      },
+      "TOOL": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 2,
+        "tp": 2
+      },
+      "TOOL_STATE": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 4,
+        "tp": 4
+      }
+    },
+    "rare_entities": {
+      "f1": 0.0,
+      "fn": 2,
+      "fp": 0,
+      "precision": null,
+      "recall": 0.0,
+      "support": 2,
+      "tp": 0
+    },
+    "recipes": 4,
+    "routing": {
+      "empty_queries": 0,
+      "empty_sentences": 0,
+      "macro_recall": 0.875,
+      "micro_recall": 0.9591836734693877,
+      "per_type": {
+        "ACTION_BY_CHEF": {
+          "recall": 1.0,
+          "support": 15
+        },
+        "ACTION_BY_CHEF_DISCONTINUOUS": {
+          "recall": 0.0,
+          "support": 2
+        },
+        "ACTION_BY_FOOD": {
+          "recall": null,
+          "support": 0
+        },
+        "ACTION_BY_TOOL": {
+          "recall": null,
+          "support": 0
+        },
+        "DURATION": {
+          "recall": 1.0,
+          "support": 5
+        },
+        "FOOD": {
+          "recall": 1.0,
+          "support": 12
+        },
+        "FOOD_STATE": {
+          "recall": 1.0,
+          "support": 7
+        },
+        "QUANTITY": {
+          "recall": 1.0,
+          "support": 2
+        },
+        "TOOL": {
+          "recall": 1.0,
+          "support": 2
+        },
+        "TOOL_STATE": {
+          "recall": 1.0,
+          "support": 4
+        }
+      },
+      "selected_per_recipe": 14.25,
+      "selected_per_sentence": 3.5625,
+      "skipped_entities": 2
+    },
+    "sentences": 16,
+    "subsets": {
+      "empty": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      },
+      "long": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      },
+      "many_types": {
+        "f1": 0.85,
+        "fn": 3,
+        "fp": 3,
+        "precision": 0.85,
+        "recall": 0.85,
+        "sentences": 3,
+        "support": 20,
+        "tp": 17
+      },
+      "mixed": {
+        "f1": 0.9166666666666666,
+        "fn": 4,
+        "fp": 4,
+        "precision": 0.9166666666666666,
+        "recall": 0.9166666666666666,
+        "sentences": 10,
+        "support": 48,
+        "tp": 44
+      },
+      "rare_present": {
+        "f1": 0.88,
+        "fn": 2,
+        "fp": 1,
+        "precision": 0.9166666666666666,
+        "recall": 0.8461538461538461,
+        "sentences": 2,
+        "support": 13,
+        "tp": 11
+      },
+      "structural": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      }
+    }
+  },
+  "supplementary_E6b": {
+    "macro_f1": 0.8537777326839827,
+    "macro_types": 8,
+    "micro": {
+      "f1": 0.9324324324324325,
+      "fn": 4,
+      "fp": 6,
+      "precision": 0.92,
+      "recall": 0.9452054794520548,
+      "support": 73,
+      "tp": 69
+    },
+    "per_type": {
+      "ACTION_BY_CHEF": {
+        "f1": 0.9090909090909091,
+        "fn": 1,
+        "fp": 2,
+        "precision": 0.8823529411764706,
+        "recall": 0.9375,
+        "support": 16,
+        "tp": 15
+      },
+      "ACTION_BY_CHEF_DISCONTINUOUS": {
+        "f1": 0.5,
+        "fn": 1,
+        "fp": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "support": 2,
+        "tp": 1
+      },
+      "ACTION_BY_FOOD": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "support": 0,
+        "tp": 0
+      },
+      "ACTION_BY_TOOL": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "support": 0,
+        "tp": 0
+      },
+      "DURATION": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 5,
+        "tp": 5
+      },
+      "FOOD": {
+        "f1": 0.96875,
+        "fn": 0,
+        "fp": 2,
+        "precision": 0.9393939393939394,
+        "recall": 1.0,
+        "support": 31,
+        "tp": 31
+      },
+      "FOOD_STATE": {
+        "f1": 0.9523809523809523,
+        "fn": 1,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.9090909090909091,
+        "support": 11,
+        "tp": 10
+      },
+      "QUANTITY": {
+        "f1": 0.5,
+        "fn": 1,
+        "fp": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "support": 2,
+        "tp": 1
+      },
+      "TOOL": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 2,
+        "tp": 2
+      },
+      "TOOL_STATE": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 4,
+        "tp": 4
+      }
+    },
+    "rare_entities": {
+      "f1": 0.5,
+      "fn": 1,
+      "fp": 1,
+      "precision": 0.5,
+      "recall": 0.5,
+      "support": 2,
+      "tp": 1
+    },
+    "recipes": 4,
+    "routing": {
+      "empty_queries": 0,
+      "empty_sentences": 0,
+      "macro_recall": 1.0,
+      "micro_recall": 1.0,
+      "per_type": {
+        "ACTION_BY_CHEF": {
+          "recall": 1.0,
+          "support": 15
+        },
+        "ACTION_BY_CHEF_DISCONTINUOUS": {
+          "recall": 1.0,
+          "support": 2
+        },
+        "ACTION_BY_FOOD": {
+          "recall": null,
+          "support": 0
+        },
+        "ACTION_BY_TOOL": {
+          "recall": null,
+          "support": 0
+        },
+        "DURATION": {
+          "recall": 1.0,
+          "support": 5
+        },
+        "FOOD": {
+          "recall": 1.0,
+          "support": 12
+        },
+        "FOOD_STATE": {
+          "recall": 1.0,
+          "support": 7
+        },
+        "QUANTITY": {
+          "recall": 1.0,
+          "support": 2
+        },
+        "TOOL": {
+          "recall": 1.0,
+          "support": 2
+        },
+        "TOOL_STATE": {
+          "recall": 1.0,
+          "support": 4
+        }
+      },
+      "selected_per_recipe": 23.5,
+      "selected_per_sentence": 5.875,
+      "skipped_entities": 0
+    },
+    "sentences": 16,
+    "subsets": {
+      "empty": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      },
+      "long": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      },
+      "many_types": {
+        "f1": 0.8780487804878049,
+        "fn": 2,
+        "fp": 3,
+        "precision": 0.8571428571428571,
+        "recall": 0.9,
+        "sentences": 3,
+        "support": 20,
+        "tp": 18
+      },
+      "mixed": {
+        "f1": 0.9278350515463918,
+        "fn": 3,
+        "fp": 4,
+        "precision": 0.9183673469387755,
+        "recall": 0.9375,
+        "sentences": 10,
+        "support": 48,
+        "tp": 45
+      },
+      "rare_present": {
+        "f1": 0.8888888888888888,
+        "fn": 1,
+        "fp": 2,
+        "precision": 0.8571428571428571,
+        "recall": 0.9230769230769231,
+        "sentences": 2,
+        "support": 13,
+        "tp": 12
+      },
+      "structural": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "sentences": 0,
+        "support": 0,
+        "tp": 0
+      }
+    }
+  }
+}

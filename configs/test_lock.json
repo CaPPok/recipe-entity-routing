@@ -1,0 +1,703 @@
+{
+  "created": "2026-12-12T15:14:20.031447+00:00",
+  "digest": "ca7197fca6a3390df89fbf289ae55ffd996bbc7a6ce0535bae95ea12bbf74102",
+  "frozen": {
+    "bins": {
+      "basis": "train only",
+      "include_empty": true,
+      "include_multi_segment_or_overlapping": true,
+      "long_sentence_subwords_gt": 17.0,
+      "mixed_action_state": "Any ACTION_BY_* plus FOOD_STATE or TOOL_STATE",
+      "multi_type_min": 4,
+      "rare_types": [
+        "ACTION_BY_TOOL",
+        "ACTION_BY_CHEF_DISCONTINUOUS",
+        "ACTION_BY_FOOD"
+      ],
+      "split_sha256": "00a0339d4295332f0252cca32ceeabcb1ea02c34f5fd2f62bf93184d6378daed"
+    },
+    "checkpoints": {
+      "E1": {
+        "completed_sha256": "f0fc300dbaf5844e76d842bc44bd4a36937889f9541ef8d674352f1357b75419",
+        "config": {
+          "accumulation": 2,
+          "backbone": "google-bert/bert-base-uncased",
+          "batch_size": 8,
+          "clip": 1.0,
+          "device": "cuda",
+          "epochs": 5,
+          "eval_batch_size": 16,
+          "experiment": "E1",
+          "lr": 2e-05,
+          "patience": 2,
+          "precision": "bf16",
+          "release_id": "0c1f18acee6a7e6b43e8",
+          "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+          "seed": 42,
+          "smoke": false,
+          "warmup": 0.1,
+          "weight_decay": 0.01,
+          "weights_sha256": "68d45e234eb4a928074dfd868cead0219ab85354cc53d20e772753c6bb9169d3"
+        },
+        "provenance_sha256": "983774831108b432821aed6462bd75da13e03d90131f43cb81f66827fe298db9",
+        "run": "E1-s42-20261210T132315077429Z",
+        "sha256": "29028a0281d36e771d82eafcb8aab1d39d556eaf388f5f0a60815bdd59086de9"
+      },
+      "E2": {
+        "completed_sha256": "8f3fa874561d13569f418b3b0e695d9a19e68e78329e9e7041296aa688a22b14",
+        "config": {
+          "accumulation": 1,
+          "backbone": "google-bert/bert-base-uncased",
+          "batch_size": 16,
+          "clip": 1.0,
+          "device": "cuda",
+          "epochs": 5,
+          "eval_batch_size": 80,
+          "experiment": "E2",
+          "lr": 2e-05,
+          "patience": 2,
+          "precision": "bf16",
+          "release_id": "0c1f18acee6a7e6b43e8",
+          "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+          "seed": 42,
+          "smoke": false,
+          "warmup": 0.1,
+          "weight_decay": 0.01,
+          "weights_sha256": "68d45e234eb4a928074dfd868cead0219ab85354cc53d20e772753c6bb9169d3"
+        },
+        "provenance_sha256": "82c1944d59b48dd7d36cc24fa28017178aa8c5d1980e6cb5fcf4a161e2d4f20a",
+        "run": "E2-s42-20261212T134753160272Z",
+        "sha256": "4519885bb676b056ad18207d2acdccfdb04f24572d06671372795ebb4d301442"
+      },
+      "E4": {
+        "completed_sha256": "5c85078163e6da4622fee2667de8b67d028619da913a29ab56414b7e01358d20",
+        "config": {
+          "backbone": "google-bert/bert-base-uncased",
+          "batch_size": 32,
+          "benchmark": {
+            "batches": [
+              1,
+              8
+            ],
+            "max_pairs": 80,
+            "repetitions": 3,
+            "timed_batches": 100,
+            "warmup": 20
+          },
+          "clip": 1.0,
+          "cost": 0.05,
+          "device": "cuda",
+          "dropout": 0.1,
+          "embedding": 128,
+          "epochs": 15,
+          "experiment": "E4",
+          "hidden": 128,
+          "k": [
+            1,
+            3,
+            5,
+            7,
+            8,
+            9,
+            10
+          ],
+          "lambda": 0.0,
+          "lr": 0.001,
+          "max_f1_drop": 0.01,
+          "max_rare_drop": 0.03,
+          "min_presence_recall": 0.98,
+          "min_rare_support": 30,
+          "pad_id": 0,
+          "patience": 3,
+          "precision": "fp32",
+          "release_id": "0c1f18acee6a7e6b43e8",
+          "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+          "seed": 42,
+          "smoke": false,
+          "target_latency_reduction": 0.1,
+          "thresholds": [
+            0.0,
+            0.05,
+            0.1,
+            0.15,
+            0.2,
+            0.25,
+            0.3,
+            0.35,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8,
+            0.85,
+            0.9,
+            0.95
+          ],
+          "variants": {
+            "E4": {
+              "penalize": false,
+              "weighted": false
+            },
+            "E5": {
+              "penalize": true,
+              "weighted": true
+            },
+            "E6a": {
+              "penalize": true,
+              "weighted": false
+            },
+            "E6b": {
+              "penalize": false,
+              "weighted": true
+            }
+          },
+          "vocab_size": 30522,
+          "warmup": 0.1,
+          "weight_decay": 0.01,
+          "weights": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "provenance_sha256": "48d147cffbec817393c143e5b733512d8c2b90e47b24331e056dd4bfdad503f2",
+        "run": "E4-s42-20261212T140211812390Z",
+        "sha256": "2e384328b66eda9b4c79c4cdf4e7fc0614ae45172ffccd0bb57c4ab43e1a0343"
+      },
+      "E5": {
+        "completed_sha256": "e359feb25f998d89e3b4a658cc75ab7cab49ada6a69389352ed8a0fd3a8402d0",
+        "config": {
+          "backbone": "google-bert/bert-base-uncased",
+          "batch_size": 32,
+          "benchmark": {
+            "batches": [
+              1,
+              8
+            ],
+            "max_pairs": 80,
+            "repetitions": 3,
+            "timed_batches": 100,
+            "warmup": 20
+          },
+          "clip": 1.0,
+          "cost": 0.05,
+          "device": "cuda",
+          "dropout": 0.1,
+          "embedding": 128,
+          "epochs": 15,
+          "experiment": "E5",
+          "hidden": 128,
+          "k": [
+            1,
+            3,
+            5,
+            7,
+            8,
+            9,
+            10
+          ],
+          "lambda": 0.05,
+          "lr": 0.001,
+          "max_f1_drop": 0.01,
+          "max_rare_drop": 0.03,
+          "min_presence_recall": 0.98,
+          "min_rare_support": 30,
+          "pad_id": 0,
+          "patience": 3,
+          "precision": "fp32",
+          "release_id": "0c1f18acee6a7e6b43e8",
+          "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+          "seed": 42,
+          "smoke": false,
+          "target_latency_reduction": 0.1,
+          "thresholds": [
+            0.0,
+            0.05,
+            0.1,
+            0.15,
+            0.2,
+            0.25,
+            0.3,
+            0.35,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8,
+            0.85,
+            0.9,
+            0.95
+          ],
+          "variants": {
+            "E4": {
+              "penalize": false,
+              "weighted": false
+            },
+            "E5": {
+              "penalize": true,
+              "weighted": true
+            },
+            "E6a": {
+              "penalize": true,
+              "weighted": false
+            },
+            "E6b": {
+              "penalize": false,
+              "weighted": true
+            }
+          },
+          "vocab_size": 30522,
+          "warmup": 0.1,
+          "weight_decay": 0.01,
+          "weights": [
+            1,
+            2.6150442477876106,
+            3.034567901234568,
+            5.50996015936255,
+            1,
+            16.76086956521739,
+            15.178217821782178,
+            20,
+            2.235643564356436,
+            4.237179487179487
+          ]
+        },
+        "provenance_sha256": "17f1f2aeda16687f9c7631b5d65f7c0f0fea247103da2926bbe41ad81ffd4f49",
+        "run": "E5-s42-20261212T140241584993Z",
+        "sha256": "32771e254f91a4a9f9ed3e49e4ba195641bdc5ccbd8fa9f702a3f91af0ba1679"
+      },
+      "E6a": {
+        "completed_sha256": "fcd7b8fa6d452897d3e17d2de38f2b8d6928cd8b48929b58294d529e4faac25d",
+        "config": {
+          "backbone": "google-bert/bert-base-uncased",
+          "batch_size": 32,
+          "benchmark": {
+            "batches": [
+              1,
+              8
+            ],
+            "max_pairs": 80,
+            "repetitions": 3,
+            "timed_batches": 100,
+            "warmup": 20
+          },
+          "clip": 1.0,
+          "cost": 0.05,
+          "device": "cuda",
+          "dropout": 0.1,
+          "embedding": 128,
+          "epochs": 15,
+          "experiment": "E6a",
+          "hidden": 128,
+          "k": [
+            1,
+            3,
+            5,
+            7,
+            8,
+            9,
+            10
+          ],
+          "lambda": 0.05,
+          "lr": 0.001,
+          "max_f1_drop": 0.01,
+          "max_rare_drop": 0.03,
+          "min_presence_recall": 0.98,
+          "min_rare_support": 30,
+          "pad_id": 0,
+          "patience": 3,
+          "precision": "fp32",
+          "release_id": "0c1f18acee6a7e6b43e8",
+          "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+          "seed": 42,
+          "smoke": false,
+          "target_latency_reduction": 0.1,
+          "thresholds": [
+            0.0,
+            0.05,
+            0.1,
+            0.15,
+            0.2,
+            0.25,
+            0.3,
+            0.35,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8,
+            0.85,
+            0.9,
+            0.95
+          ],
+          "variants": {
+            "E4": {
+              "penalize": false,
+              "weighted": false
+            },
+            "E5": {
+              "penalize": true,
+              "weighted": true
+            },
+            "E6a": {
+              "penalize": true,
+              "weighted": false
+            },
+            "E6b": {
+              "penalize": false,
+              "weighted": true
+            }
+          },
+          "vocab_size": 30522,
+          "warmup": 0.1,
+          "weight_decay": 0.01,
+          "weights": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "provenance_sha256": "e3b9d712ecfed7a2997bf271f2a0de88f8f573d7086740147c157e17193f16f7",
+        "run": "E6a-s42-20261212T140256997370Z",
+        "sha256": "22ec4a97ad5a654575affaa73ff47a76e554653d04d2eac5fe06ffaa72673627"
+      },
+      "E6b": {
+        "completed_sha256": "725aa87edcde0bf40cc00077987c9f701bc923048074cc63166bd9ec5441bc60",
+        "config": {
+          "backbone": "google-bert/bert-base-uncased",
+          "batch_size": 32,
+          "benchmark": {
+            "batches": [
+              1,
+              8
+            ],
+            "max_pairs": 80,
+            "repetitions": 3,
+            "timed_batches": 100,
+            "warmup": 20
+          },
+          "clip": 1.0,
+          "cost": 0.05,
+          "device": "cuda",
+          "dropout": 0.1,
+          "embedding": 128,
+          "epochs": 15,
+          "experiment": "E6b",
+          "hidden": 128,
+          "k": [
+            1,
+            3,
+            5,
+            7,
+            8,
+            9,
+            10
+          ],
+          "lambda": 0.0,
+          "lr": 0.001,
+          "max_f1_drop": 0.01,
+          "max_rare_drop": 0.03,
+          "min_presence_recall": 0.98,
+          "min_rare_support": 30,
+          "pad_id": 0,
+          "patience": 3,
+          "precision": "fp32",
+          "release_id": "0c1f18acee6a7e6b43e8",
+          "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+          "seed": 42,
+          "smoke": false,
+          "target_latency_reduction": 0.1,
+          "thresholds": [
+            0.0,
+            0.05,
+            0.1,
+            0.15,
+            0.2,
+            0.25,
+            0.3,
+            0.35,
+            0.4,
+            0.45,
+            0.5,
+            0.55,
+            0.6,
+            0.65,
+            0.7,
+            0.75,
+            0.8,
+            0.85,
+            0.9,
+            0.95
+          ],
+          "variants": {
+            "E4": {
+              "penalize": false,
+              "weighted": false
+            },
+            "E5": {
+              "penalize": true,
+              "weighted": true
+            },
+            "E6a": {
+              "penalize": true,
+              "weighted": false
+            },
+            "E6b": {
+              "penalize": false,
+              "weighted": true
+            }
+          },
+          "vocab_size": 30522,
+          "warmup": 0.1,
+          "weight_decay": 0.01,
+          "weights": [
+            1,
+            2.6150442477876106,
+            3.034567901234568,
+            5.50996015936255,
+            1,
+            16.76086956521739,
+            15.178217821782178,
+            20,
+            2.235643564356436,
+            4.237179487179487
+          ]
+        },
+        "provenance_sha256": "734d363f73bed4c9aa69bbd22b1d7c947b523cb91d1358589985d105a09fa9a6",
+        "run": "E6b-s42-20261212T140324059950Z",
+        "sha256": "b860e5a35decca2c83056433f22f21d751b17ef0e3996a3eccc0ccd48a76befc"
+      }
+    },
+    "cuda": "12.8",
+    "driver": "610.91",
+    "fallback": "argmax first index",
+    "frequency_rank": [
+      4,
+      0,
+      8,
+      1,
+      2,
+      9,
+      3,
+      6,
+      5,
+      7
+    ],
+    "git_head": "4265beab446ea15c7a0a28294818fa2e07ea13e8",
+    "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+    "manifest_sha256": "cf02a684c12c9e2a82bb072d49f919664eb9af0bb5944311ba1d701eef4c1521",
+    "packages": {
+      "PyYAML": "6.0.4",
+      "numpy": "2.5.5",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.3",
+      "torch": "2.11.0+cu128",
+      "transformers": "5.17.0"
+    },
+    "prompts": "b488a7598cb4cafe3d62d80221ac00f74efcc04d017e1587178f6cfad9f66431",
+    "python": "3.14.6",
+    "release_id": "0c1f18acee6a7e6b43e8",
+    "schedule": {
+      "benchmark": {
+        "batches": [
+          1,
+          8
+        ],
+        "max_pairs": 80,
+        "repetitions": 3,
+        "timed_batches": 100,
+        "warmup": 20
+      },
+      "fast": false,
+      "primary": {
+        "E1": null,
+        "E2": null,
+        "E3": 10,
+        "E4": 0.0,
+        "E5": 0.0,
+        "E6a": 0.0,
+        "E6b": 0.0
+      },
+      "quality_batch": {
+        "E1": 16,
+        "E2": 8
+      },
+      "seeds": [
+        42
+      ],
+      "supplementary": {
+        "E3": 9,
+        "E4": 0.1,
+        "E5": 0.1,
+        "E6a": 0.1,
+        "E6b": 0.1
+      }
+    },
+    "selection_rules": {
+      "batch_size": 32,
+      "benchmark": {
+        "batches": [
+          1,
+          8
+        ],
+        "max_pairs": 80,
+        "repetitions": 3,
+        "timed_batches": 100,
+        "warmup": 20
+      },
+      "clip": 1.0,
+      "cost": 0.05,
+      "dropout": 0.1,
+      "embedding": 128,
+      "epochs": 15,
+      "hidden": 128,
+      "k": [
+        1,
+        3,
+        5,
+        7,
+        8,
+        9,
+        10
+      ],
+      "lr": 0.001,
+      "max_f1_drop": 0.01,
+      "max_rare_drop": 0.03,
+      "min_presence_recall": 0.98,
+      "min_rare_support": 30,
+      "patience": 3,
+      "seed": 42,
+      "target_latency_reduction": 0.1,
+      "thresholds": [
+        0.0,
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8,
+        0.85,
+        0.9,
+        0.95
+      ],
+      "variants": {
+        "E4": {
+          "penalize": false,
+          "weighted": false
+        },
+        "E5": {
+          "penalize": true,
+          "weighted": true
+        },
+        "E6a": {
+          "penalize": true,
+          "weighted": false
+        },
+        "E6b": {
+          "penalize": false,
+          "weighted": true
+        }
+      },
+      "warmup": 0.1,
+      "weight_decay": 0.01
+    },
+    "source": {
+      "configs/data.yaml": "07857e413997a11987d925207dce38bbc3b4b1cf83c12eae5756baa5476c65e4",
+      "configs/routing.yaml": "1946613912e6873b1ab2685c076c8c51da3c473c5042cd407627650734aee683",
+      "configs/study.yaml": "4d32b65ac4254d87219e7148f38e5eb99d2ef153faee5f612d5a426666900e76",
+      "configs/types.json": "27170b4efdb14f9e0b5003576a2b5de515da0a75847eea85be52673abd7bf66e",
+      "docs/protocol/metric_spec.md": "13e0f9c2cfa4b59517fceb10e2a7fba97b812b67fd6dd9c1af12ff544a947954",
+      "outputs/eda/train/train_priors.json": "09d478fee506dc20872d2cb80455bc27a3cb2f275e8ad79f1658a78fad75b044",
+      "outputs/experiments/comparison/comparison-s42-20261212T140405900679Z/selection.json": "9cd10cebf493da4fd3486f5765583e91137d0173e0632c46b12307622540e153",
+      "scripts/test_campaign.py": "0987e3d2f711ac089c10357379b9b72d8947df324fda5b938c892dcdad2e861e",
+      "src/data/dedup.py": "d8aae99a6bc71695dabb73277c1cb18efb2de093952b3a3bc2046a044ba70de5",
+      "src/data/eda.py": "3ca42d507a170f592619282d104a32b8af890b622854c8777a0b1e4dba19b223",
+      "src/data/encode.py": "ea2a5bf899566c00ebbac8733bfc1c906fdb720b505244ccd7c4ebe656a58544",
+      "src/data/io.py": "0ab91d9da01b741cedb1ef9911ad73579ee2eeab7c957619aeef41457eb817cd",
+      "src/data/parse.py": "74c1d1fdbb9223853178be9e3e1244f014ff63bb19c30b8ce4d054cfe4587e52",
+      "src/data/pipeline.py": "7ca287753bd9516ecb81b5980b15ae72550b5e341cf1395d569315360a7e1ce6",
+      "src/data/release.py": "81fa15c6ad718ef21865f362fd9931d779ee1df4bf95d346de6a7e448b9703f6",
+      "src/data/schema.py": "0aa9917e652822d3ec6f3b4c98cbff4ed5f4c0dd42c6b510617f5ac6785265cf",
+      "src/data/silver.py": "0e220df32ba7ca27c6c19d98dbf5cc869e0b4483860a011161b9ff4a4f9e45a3",
+      "src/data/sources.py": "009ff2f82400aec500481064013229fea0d2650b8f4732857846b1bf8d43ec42",
+      "src/evaluation/ablation.py": "7dd46c1eb9a9086fdf7715c7ab9a0ecc1012427d57f7d7858bd83af03751e82c",
+      "src/evaluation/analysis.py": "fa7bf1cae70645f4f56294dda31821bffc48919067de9f5a1e67fcfbc582da78",
+      "src/evaluation/benchmark.py": "30c61ad946378155cc3f95dbd0b1fbd839f841bb45dfea822bac8d7d09ac6025",
+      "src/evaluation/campaign.py": "954ac3457ab0f47ba4161e4b8ad0703daa1e298811ba5a26177e02830218961a",
+      "src/evaluation/comparison.py": "4b827f1efa9a6da1055fd4a57516330e0e0326604433db1dde7910d85a90e1ad",
+      "src/evaluation/diagnostics.py": "7c2887a93b1088c44a45ac0e33e89a69a9d06546d030ec39176b09ada472d3d0",
+      "src/evaluation/efficiency.py": "1d066d381873b347d0e347cacf63a9609595f291aff10b02388473dde8eb4396",
+      "src/evaluation/exact_span.py": "d5d3d6a14a8b180b533c5629b2d0dc102cf5f97e39320788133ab05dea9fd700",
+      "src/evaluation/examples.py": "d79d2c6274fcab3ceaa3e218724c86be1a62310504f48ef731dd69805b8f28c4",
+      "src/evaluation/figure.py": "0190b1fb48c127d8aedea594b7c4183871fcd1e819826b5ca26a641c31bb484a",
+      "src/evaluation/paired.py": "3293cc91e1f713c73ee317a8fc6ddf54603abcdd9fd63d59cc3139ba44f999c2",
+      "src/evaluation/plots.py": "91d8a90246d90a5791e58175062fec4137491bfc35873cd6da4760a42a8e4c32",
+      "src/evaluation/reporting.py": "814cb7151c0bdc666c558ae63e5594b891a2a5fc580373302299528cf4028782",
+      "src/evaluation/routing.py": "3fcf6174e434e73c13e9a86d68256660bc51473d753df4902d894a40b754dc36",
+      "src/evaluation/selection.py": "5faeecbb2a3ee5bc075f62ded14ea56099051a88f34eed1652350a71cd88f1b0",
+      "src/evaluation/study.py": "9862b0d783ba0a8c860b507c4f944995616b51cc186d2ffa3b042551cdf657cf",
+      "src/evaluation/validation.py": "0d26be01d4fe6b2ca22080f29e708833f4d13ab875db7088893b2075e38670b9",
+      "src/inference/decode.py": "89b578803fa6d41c6bc500081608d4cc6a24bea3dfce643be66f83af803403c9",
+      "src/inference/demonstration.py": "c00de38eebe0e3c064844d43c8ed06d4d379292bf317da1c0542fb6fa32e68da",
+      "src/inference/joint.py": "1ef41c0e4fbba75126914604c020abd46b75b1616c6b82667bbdf035f4c8fccf",
+      "src/inference/selective.py": "14a795d227457b59ed725509aa720846e81f1b71740d8a1a633e8eee36a5d317",
+      "src/models/joint.py": "54b0231778409c17562d1f75d8ffe15c774a4b75b5b2e656b4cf61953b1e0bd7",
+      "src/models/router.py": "b79963127edf4419856d706d0d88f9c82c443b9219abb970d2c5576685474e81",
+      "src/training/router.py": "a770e8a6bd04bc91e670cb96a8d1d469d09e4870c227d6065a046019a42a3b5f",
+      "src/training/runtime.py": "bc111e880860e0684b39e0983f7b14a9821db3b4a473b071fa8fef39ecae7353",
+      "src/training/trainer.py": "74a40eaf902f61cf3792fe6a95a2075cf080bb3ef6456818a64c5978ffbd1a28"
+    },
+    "split_sha256": "00a0339d4295332f0252cca32ceeabcb1ea02c34f5fd2f62bf93184d6378daed",
+    "target": "exact typed micro F1",
+    "title": "Evaluating Adaptive Routing for Recipe Entity Extraction",
+    "tokenizer": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98",
+    "type_order": [
+      "FOOD",
+      "TOOL",
+      "DURATION",
+      "QUANTITY",
+      "ACTION_BY_CHEF",
+      "ACTION_BY_CHEF_DISCONTINUOUS",
+      "ACTION_BY_FOOD",
+      "ACTION_BY_TOOL",
+      "FOOD_STATE",
+      "TOOL_STATE"
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "campaign": {
+    "digest": "ca7197fca6a3390df89fbf289ae55ffd996bbc7a6ce0535bae95ea12bbf74102",
+    "finished": "2026-12-13T09:07:51.067656+00:00",
+    "points": 12,
+    "sentences": 554,
+    "split": "test",
+    "timings": 7200
+  },
+  "protocol_amendment": {
+    "basis": "Member B explicit chat instruction",
+    "decision": "authorize_one_run",
+    "execution_digest": "aff498424e08dd6edbd5909a0fd039889bc74f85768c54aa51bad920afe5d69c",
+    "original_digest": "ca7197fca6a3390df89fbf289ae55ffd996bbc7a6ce0535bae95ea12bbf74102",
+    "protocol_diff_sha256": "82f3fc3f4b71ec4465a5275ebd8024366d2ec4f0c642f4714fc61581602d5c7f",
+    "recorded_at": "2026-12-13T08:59:19.134217+00:00",
+    "review_file_sha256": "6de3a24359b1af2e975ff754a19ffdb5e7e264116ef25021c07b8606ff4027b8",
+    "scope": "Waive separate local sign-offs for this lock only. No independent Member A attestation was recorded. No change to scientific settings or single-use rule.",
+    "source": {
+      "scripts/test_campaign.py": "ac564516dcaec2e924e6203c181e7028319afdf128eacd6088963b524e874594",
+      "src/evaluation/campaign.py": "2bc05b39bfdc726a8df303f0ea81c43c4b8cc47fab8178e0ce240c25a4e5256d"
+    }
+  },
+  "sha256": {
+    "completed.json": "03a9143b08e3ca92042aa1d37e4c18a5e64bf6ea5201565caaadcac395bc83d7",
+    "diagnostics_primary.json": "668d2dd2b8e08b505ff039a62104ae19fd1c1627d0ee965c09cb8a2ad8f5f05d",
+    "diagnostics_supplementary.json": "15a8a05267a753f62f0dddb1692296593610a8051d666079cbe3c28423a39b0a",
+    "efficiency.csv": "24af076db7cf9a13a4d3232067ab1405253408c021016db7aa264b505dd60fd1",
+    "metrics.json": "c1f60881e7e1f784fc707ca75fa820cc350f5acef88c8de07df3710eddc82fdb",
+    "started.json": "df965b7e672a5ee00186e8ea057a29000fb08d5c8ab15a69c47136daf68a74ce",
+    "timings.csv": "bafab86e0b609c9a92a725a351d85a452ad798b31d7f56244abe0a3b133647d8"
+  }
+}

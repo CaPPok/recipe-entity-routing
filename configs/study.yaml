@@ -1,0 +1,44 @@
+title: Evaluating Adaptive Routing for Recipe Entity Extraction
+primary: outputs/experiments/comparison/comparison-s42-20261212T140405900679Z
+paired: outputs/experiments/comparison/comparison-s42-20261212T141034022676Z
+seeds: [42, 43]
+# Pin a run by name here if more than one full run exists for a model/seed.
+runs:
+  42:
+    E1: E1-s42-20261210T132315077429Z
+    E2: E2-s42-20261212T134753160272Z
+    E4: E4-s42-20261212T140211812390Z
+    E5: E5-s42-20261212T140241584993Z
+    E6a: E6a-s42-20261212T140256997370Z
+    E6b: E6b-s42-20261212T140324059950Z
+  43:
+    E1: E1-s43-20261212T150102550049Z
+    E2: E2-s43-20261212T144659870005Z
+    E4: E4-s43-20261212T150445259800Z
+    E5: E5-s43-20261212T150519888168Z
+    E6a: E6a-s43-20261212T150540847390Z
+    E6b: E6b-s43-20261212T150610911006Z
+supplementary:
+  threshold: 0.10
+  k: 9
+  query_budgets: [4, 5, 6, 7]
+  recall_floors: [0.95, 0.98, 0.99]
+  # Validation diagnostics use sorted fixed-size top-k, never gold at inference.
+  demo: "Heat the oil in a large pan. Add chopped onions and cook for 5 minutes."
+benchmark:
+  batches: [1, 8, 16, 32, 64]
+  warmup: 20
+  timed_batches: 100
+  repetitions: 1
+  max_pairs: 640
+  profile_sizes: [1, 8, 64]
+  profile_batches: 20
+  profile_warmup: 5
+  profile_stages: [tokenization, router, selection, ka_construction, tensor_transfer, bert, decode_merge]
+test:
+  seeds: [42]
+  primary: {E1: null, E2: null, E3: 10, E4: 0.0, E5: 0.0, E6a: 0.0, E6b: 0.0}
+  supplementary: {E3: 9, E4: 0.10, E5: 0.10, E6a: 0.10, E6b: 0.10}
+  benchmark: {batches: [1, 8], warmup: 20, timed_batches: 100, repetitions: 3, max_pairs: 80}
+  quality_batch: {E1: 16, E2: 8}
+  fast: false

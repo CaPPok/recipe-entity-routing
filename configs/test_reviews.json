@@ -1,0 +1,14 @@
+{
+  "A": {
+    "decision": "pending",
+    "digest": "ca7197fca6a3390df89fbf289ae55ffd996bbc7a6ce0535bae95ea12bbf74102",
+    "reviewed_at": "",
+    "reviewer": ""
+  },
+  "B": {
+    "decision": "pending",
+    "digest": "ca7197fca6a3390df89fbf289ae55ffd996bbc7a6ce0535bae95ea12bbf74102",
+    "reviewed_at": "",
+    "reviewer": ""
+  }
+}
